@@ -1,0 +1,24 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {section}{\numberline {1}Introducción: Los datos limitados}{1}{section.1}%
+\contentsline {section}{\numberline {2}Fundamento común: aprender a comparar}{1}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Embeddings y espacio de representación}{2}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}La similitud como proximidad}{2}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Por qué comparar embeddings}{2}{subsection.2.3}%
+\contentsline {section}{\numberline {3}Few-shot learning}{2}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Definición}{2}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Support set y query set}{3}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Prototipos}{3}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Ventaja de principal: incorporar clases sin reentrenar}{3}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}Influencia del número de ejemplos}{4}{subsection.3.5}%
+\contentsline {section}{\numberline {4}Zero-shot learning}{4}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Definición}{4}{subsection.4.1}%
+\contentsline {subsubsection}{\numberline {4.1.1}Espacio semántico compartido}{4}{subsubsection.4.1.1}%
+\contentsline {subsection}{\numberline {4.2}CLIP}{4}{subsection.4.2}%
+\contentsline {section}{\numberline {5}Comparativa: few-shot vs zero-shot}{5}{section.5}%
+\contentsline {section}{\numberline {6}Caso práctico: evaluación experimental de Few-Shot y Zero-Shot}{5}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Planteamiento experimental y selección de clases}{6}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Extracción de características}{6}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Resultados cuantitativos: Zero-Shot frente a Few-Shot}{6}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}Análisis geométrico del espacio de representación y errores}{8}{subsection.6.4}%
+\contentsline {section}{\numberline {7}Técnicas relacionadas}{11}{section.7}%
+\contentsline {section}{\numberline {8}Conclusiones}{11}{section.8}%

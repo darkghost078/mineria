@@ -1,0 +1,391 @@
+\documentclass[a4paper, 12pt,oneside]{article}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage[utf8]{inputenc}
+
+\usepackage{csquotes}
+\usepackage[backend=biber, style=apa]{biblatex}
+\DeclareLanguageMapping{spanish}{spanish-apa}
+\addbibresource{bibliografia.bib}
+\usepackage{tikz}
+
+\usepackage{booktabs}
+\usepackage[left = 35mm, right = 25mm, top = 25mm, height = 206mm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+
+\usepackage[skip=12pt,font=small]{caption}  %Tamaño de la leyenda
+\usepackage{subcaption}
+\usepackage{amsmath}
+\usepackage{afterpage}
+\usepackage{titlesec}
+\usepackage{color, colortbl}
+%\usepackage{xcolor}
+\usepackage[usenames,dvipsnames,svgnames,table]{xcolor}
+\usepackage{float}
+\usepackage{eurosym}
+\usepackage{enumitem}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{url}
+\usepackage{appendix}
+\usepackage[hidelinks]{hyperref}%para el hiperlink de las secciones
+
+
+
+
+% FONTs
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}           % Needed for new symbols like € ?
+
+\usepackage[scaled]{berasans} % Font for the cover similar to Vera 33
+%\renewcommand*\familydefault{\sfdefault}  %% To use as the base font of the document is to be sans serif
+
+\usepackage{datetime}
+%\newdateformat{monthyeardate}{\monthname, \THEYEAR}
+\newcommand\Monthname[1][EMPTY]{
+  \ifnum1=#1Enero\else
+  \ifnum2=#1Febrero\else
+  \ifnum3=#1Marzo\else
+  \ifnum4=#1Abril\else
+  \ifnum5=#1Mayo\else
+  \ifnum6=#1Junio\else
+  \ifnum7=#1Julio\else
+  \ifnum8=#1Agosto\else
+  \ifnum9=#1Septiembre\else
+  \ifnum10=#1Octubre\else
+  \ifnum11=#1Noviembre\else
+  \ifnum12=#1Diciembre\else
+  \fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi
+}
+\newdateformat{monthyeardate}{%
+  \Monthname[\THEMONTH], \THEYEAR}
+%\newdateformat{monthyeardate}{\Monthname[\THEMONTH], \THEYEAR}
+
+% Entorno para código
+\newenvironment{code}{\captionsetup{type=listing}}{}    
+  
+ 
+
+\newfloat{diagrama}{htbp}{loc}
+\floatname{diagrama}{Diagrama}
+\newcommand{\listofdiagrams}{\listof{diagrama}{Índice de Diagramas de Flujo}}
+\floatstyle{plaintop}
+\restylefloat{table}
+
+\graphicspath{ {Imagenes/} }
+
+
+\input{Configuracion/confg_colores}
+
+%----------------------------------------------------------------------------------------
+%	ENCABEZADOS Y PIE DE PAGINA
+%----------------------------------------------------------------------------------------
+
+\pagestyle{fancy}
+	\fancypagestyle{cuerpo}{
+      \fancyfoot{}
+      \fancyfoot[L]{\Autor} %Autor
+      \fancyfoot[C]{}
+      \fancyfoot[R]{- \thepage \ -}
+      \fancyhead{}
+      \fancyhead[L]{\leftmark} %Nombre del documento
+      \fancyhead[R]{\includegraphics[height=1.8cm]{logo_uco}} %Logo Universidad
+      \renewcommand{\headrulewidth}{0.4pt}
+      \renewcommand{\footrulewidth}{0.4pt}
+      \setlength{\headheight}{65pt}
+    }
+    \fancypagestyle{indice}{
+      \fancyfoot{}
+      \fancyfoot[L]{\Autor} %Autor
+      \fancyfoot[R]{- \thepage \ -} %Asignatura
+      \fancyhead{}
+      \fancyhead[L]{\Titulo} %Nombre del documento
+      \fancyhead[R]{\includegraphics[height=1.8cm]{logo_uco}} %Logo
+      \renewcommand{\headrulewidth}{0.4pt}
+      \renewcommand{\footrulewidth}{0.4pt}
+      \setlength{\headheight}{65pt}
+      }
+      
+    \fancypagestyle{plain}{% % <-- this is new
+     \fancyfoot{}
+      \fancyfoot[L]{\Autor} %Autor
+      \fancyfoot[C]{} %ecc
+      \fancyfoot[R]{- \thepage \ -}
+      \fancyhead{}
+      \fancyhead[L]{\leftmark} %Nombre del documento
+      \fancyhead[R]{\includegraphics[height=1.8cm]{logo_uco}} %Logo Universidad
+      \renewcommand{\headrulewidth}{0.4pt}
+      \renewcommand{\footrulewidth}{0.4pt}
+      \setlength{\headheight}{65pt}
+    }
+  
+\setcounter{secnumdepth}{4}
+\pagestyle{empty}
+
+
+%%%%%%%%%
+% ANEXO %
+%%%%%%%%%
+
+% Para que ponga ANEXO en vez de APENDICE
+ \addto\captionsspanish{\renewcommand{\appendixname}{Anexo}} %para que ponga anexo y no apéndice.
+
+\raggedbottom  % Quita huecos grandes en blanco
+\begin{document}
+
+%%%%%%%%%%%
+% PORTADA %
+%%%%%%%%%%%
+\input{Portada/cover}
+\cleardoublepage
+
+
+%%%%%%%%%%%%%%%
+% DEDICATORIA %
+%%%%%%%%%%%%%%%
+\pagenumbering{Roman} % para comenzar la numeracion de paginas en numeros romanos
+\pagestyle{indice}
+\thispagestyle{indice}
+
+
+%%%%%%%%%%%%%%%%%%%%%%
+% RESUMEN Y ABSTRACT %
+%%%%%%%%%%%%%%%%%%%%%%
+%\input{0_resumen_y_abstract}
+
+%%%%%%%%%%%%%%%%%%
+% INDICE GENERAL %
+%%%%%%%%%%%%%%%%%%
+\thispagestyle{fancy} 
+
+\tableofcontents
+
+\cleardoublepage
+
+
+\cleardoublepage
+%\listoftables
+
+% Descomentar las siguientes líneas si tienes pensado añadir diagramas de flujo.
+%\cleardoublepage
+%\phantomsection
+%\addcontentsline{toc}{chapter}{Índice de diagramas de flujo}
+%\listofdiagrams
+
+\cleardoublepage
+\phantomsection
+%\addcontentsline{toc}{chapter}{Lista de Acrónimos}
+
+%\include{lista_acronimos}
+
+%---------------------%
+%	CUERPO DE TEXTO   %
+%---------------------%
+
+\newpage
+
+
+\pagestyle{cuerpo}
+\thispagestyle{cuerpo}
+
+\pagenumbering{arabic}
+\section{Introducción: Los datos limitados}
+El aprendizaje automático supervisado clásico parte de un supuesto cómodo, que disponemos de un amplio conjunto de pares (x, y), de tal manera que nuestro modelo aprenda. Sin embárgo en la práctica, este supuesto rara vez se cumple, obtener los datos aunque no siempre lo es, suele ser fácil mientras que lo complicado y costoso es obtener las etiquetas, en el caso de la medicina necesitaremos un diagnóstico experto, o en el caso de las imágenes se necesita una anotación manual. Etiquetar es caro, lento y difícil, de modo que los datos abundan y las etiquetas escasean.
+\\\\
+Cuando las etiquetas son pocas, el rendimiento del modelo se resiente. El modelo tiende a memorizar los ejemplos que tiene en lugar de aprender a generalizar llegando a un caso de overfitting, dando como resultado un modelo frágil ante las variaciones de las entradas o equivocarse mucho con datos que no ha visto nunca. A esto se suma la aparición de clases nuevas, como una enfermedad rara o una especie poco observada de las cuales entrenar un modelo desde cero para cada una de ellas no es viable.
+\\\\
+Esto ha cambiado la manera de plantear este tipo de problemas, donde ya no se trata solo de como entrenar con muchos datos sino de como sacarle el máximo a los datos que tenemos tanto etiquetados como sin etiqueta, o incluso cuales datos merecen la pena etiquetar. Para ello ha aparecido un nuevo paradigma, en el cual estan:
+\begin{itemize}
+    \item Aprendizaje semisupervisado
+    \item Active Learning
+    \item Few-shot (Zero-shot en el límite)
+\end{itemize}
+
+En este trabajo nos centraremos en éste último, el cual comparte una idea central, el valor no esta en los datos nuevos, sino en la representación que el modelo ya ha aprendido. En lugar de memorizar clases concretas, el modelo aprende a comparar en un espacio de características.
+\section{Fundamento común: aprender a comparar}
+El few-shot y el zero-shot parten del mismo paradigma. En lugar de entrenar un modelo para reconocer clases concretas, se le enseña a construir una buena representación de los datos, y la clasificación se resuelve después comparando en ese espacio. Por eso una clase nueva puede incorporarse sin reentrenar.
+\subsection{Embeddings y espacio de representación}
+Un embedding es la transformación que una red neuronal aplica a cada entrada para convertirla en un vector de dimension reducida. Lo cual hace que los elementos parecidos queden próximos en este espacio y los diferentes se alejen.
+\\\\
+En la práctica, este extractor se obtiene entrenando primero un clasificador convencional y retirando despues la última capa. Las capas restantes conservan lo aprendido y cada entrada pasa a ser un vector numérico.
+\subsection{La similitud como proximidad}
+Para medir la distancia entre los datos en este espacio nuevo, existen dos medidas habituales:
+\begin{itemize}
+    \item \textbf{Distancia euclídea:} mide la distancia en línea recta entre dos vectores.
+    \[
+        d_{\text{euc}}(\mathbf{a}, \mathbf{b}) = \sqrt{\sum_{j=1}^{d} (a_j - b_j)^2}
+    \]
+
+    \item \textbf{Similitud coseno:} mide el ángulo entre dos vectores en lugar de su separación.
+    \[
+        \cos(\mathbf{a}, \mathbf{b})
+        = \frac{\mathbf{a} \cdot \mathbf{b}}{\lVert \mathbf{a} \rVert \, \lVert \mathbf{b} \rVert}
+        = \frac{\sum_{j=1}^{d} a_j b_j}{\sqrt{\sum_{j=1}^{d} a_j^2} \; \sqrt{\sum_{j=1}^{d} b_j^2}}
+    \]
+\end{itemize}
+
+\subsection{Por qué comparar embeddings}
+Aunque a priori en casos como las imágenes, comparar los píxeles parece buena idea, en realidad no lo es, porque en casos de por ejemplo el dataset de MNIST en el que comparamos números, el ``1'' y el ``7'' son parecidos y lo que importa no es tanto los píxeles, sino por ejemplo la inclinación o el grosor. Esto se soluciona con un buen espacio de características, ya que dos ``7'' escritos de forma distinta pueden estar cerca ya que lo que captura es la parte de la representación más semántica y depende menos de un píxel en concreto.
+
+\section{Few-shot learning}
+\subsection{Definición}
+El few-shot learning es la capacidad de un modelo para reconocer una clase nueva a partir de muy pocos ejemplos etiquetados, típicamente entre 1 y 5 por clase. Se habla de k-shot cuando se dispone de k ejemplos por clase: 1-shot si hay uno, 5-shot si hay cinco.
+\\\\
+No es simplemente entrenar un modelo con pocos datos, ya que eso llevaría a un modelo sobreajustado y que no generaliza, consiste en aprovechar una representación ya aprendida previamente sobre otras clases y usar los pocos ejemplos disponibles para situar una clase nueva dentro de ese espacio.
+\subsection{Support set y query set}
+Este enfoque viene dado por dos conjuntos:
+\begin{itemize}
+  \item Support set (conjunto de apoyo): los pocos ejemplos etiquetados que definen cada clase nueva.
+  \item Query set (conjunto de consulta): los elementos que se quieren clasificar una vez definidas las clases. Sirve también para evaluar si esa definición funciona.
+\end{itemize}
+
+\subsection{Prototipos}
+La clasificación se basa en prototipos. Un prototipo es la representación de una clase en el espacio de embeddings: el vector medio de los embeddings de sus ejemplos de apoyo.
+
+
+El procedimiento es el mismo para una clase nueva, que se define con los $k$ ejemplos de su support set, que para una clase ya conocida por el modelo, para la que basta con usar un subconjunto de ejemplos representativos en lugar de todos. El proceso consta de tres pasos:
+\begin{enumerate}
+  \item Calculo de los prototipos: Se obtiene el embedding de cada ejemplo del support set y se promedian. Esto se hace introduciendo nuestros ejemplos en el modelo, y viendo a través de esta capa abierta que hemos eliminado.
+  \item Distancia: Medimos la distancia de ese ejemplo a todos los prototipos
+  \item Asignación de la clase: Se asigna el ejemplo a el prototipo con menor distancia a este ejemplo.
+\end{enumerate}
+\subsection{Ventaja de principal: incorporar clases sin reentrenar}
+La gran ventaja de este enfoque es que añadir una clase nueva solo requiere calcular su prototipo con los k ejemplos disponibles. El extractor no se toca ni se repite el entrenamiento, lo que lo hace eficiente cuando una clase aparece después de entrenar el modelo o cuando apenas hay datos de ella.
+\subsection{Influencia del número de ejemplos}
+Cuantas mayor sea el número de muestras mayor va a ser la calidad de nuestros prototipos y por tanto nuestro modelo mejorará, además aunque se puede, se recomienda tener un $k>1$ ya que si la clase tiene más de una manera de manifestarse, esta solo podrá ser clasificada si se presenta de la misma manera que nuestro único ejemplo. Aumentar k no garantiza mejorar siempre, pero normalmente reduce la dependencia de un único ejemplo. A partir de cierto punto la mejora se estabiliza y pesa más la calidad y representatividad de los ejemplos que su cantidad.
+\section{Zero-shot learning}
+\subsection{Definición}
+El zero-shot learning lleva la idea del few-shot al límite: el modelo debe reconocer una clase nueva sin haber visto ningún ejemplo de ella. Si en el few-shot la clase nueva se sitúa en el espacio de características a partir de $k$ ejemplos de apoyo, aquí no hay ninguno, así que ese papel lo asume el conocimiento externo: atributos, descripciones o texto sobre la clase. Dicho de otro modo, el conocimiento semántico sustituye a los datos. Esto no significa que el modelo aprenda sin datos. Significa que no necesita datos de la clase nueva. Para poder inferir dónde estaría esa clase, el modelo ha tenido que aprender antes, con muchos datos, un espacio donde conceptos distintos se relacionan entre sí.
+\subsubsection{Espacio semántico compartido}
+La clave es que ese espacio sea semántico y compartido, que en él convivan representaciones de cosas distintas (imágenes, atributos, palabras) de modo que se puedan comparar entre sí. Si el modelo ya sabe qué es un caballo y qué son unas rayas blancas y negras, puede construir la representación de una cebra combinando ambos conceptos, y reconocerla cuando la vea sin haber visto nunca una.
+\\\\
+La clasificación sigue el mismo principio que en el few-shot, comparar en un espacio de representación, pero cambia el punto de referencia. En lugar de comparar con un prototipo calculado a partir de los ejemplos, se compara con la representación de la descripción de la clase usando la similitud coseno.
+\subsection{CLIP}
+Uno de los ejemplos más modernos que tenemos de este tipo de modelos es CLIP (Contrastive Language-Image Pre-training), el cual entrena un codificador de imágenes y uno de texto para predecir que texto corresponde a cada imagen dentro de un lote, en el momento de la prueba el codificador de texto genera un clasificador zero-shot a partir de los nombres o descripciones de una clase.
+\section{Comparativa: few-shot vs zero-shot}
+En ambos casos, el valor reside en lo que el modelo ya sabe y no en los datos nuevos. La elección entre uno y otro depende de qué se tenga disponible: si se dispone de unos pocos ejemplos etiquetados de la clase, el few-shot permite definirla de forma directa a partir de ellos. Si no hay ninguno, pero la clase puede describirse, el zero-shot es la única opción. Esa descripción debe estar expresada en un espacio que el modelo ya conozca.
+\begin{table}[h]
+\centering
+\caption{Comparativa entre few-shot y zero-shot.}
+\begin{tabular}{|p{3.2cm}|p{5.3cm}|p{5.3cm}|}
+\hline
+\textbf{Dimensión} & \textbf{Few-shot} & \textbf{Zero-shot} \\
+\hline
+Ejemplos de la clase nueva & Pocos (típicamente de 1 a 5 por clase) & Ninguno \\
+\hline
+Base del aprendizaje & Ejemplos del support set & Conocimiento semántico (descripciones, atributos, texto) \\
+\hline
+Mecanismo & Distancia a los prototipos calculados con los ejemplos & Comparación con la representación de la descripción en un espacio semántico compartido \\
+\hline
+Requisito previo & Una representación rica aprendida sobre otras clases & Una descripción de la clase y un espacio donde imágenes y descripciones sean comparables \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Caso práctico: evaluación experimental de Few-Shot y Zero-Shot}
+
+Para validar de forma conjunta ambos paradigmas bajo idénticas condiciones experimentales, se ha diseñado un entorno de evaluación sobre un problema de clasificación de imágenes con clases no vistas. Este experimento emplea el conjunto \textbf{CIFAR-100}, compuesto por imágenes en color de $32 \times 32$ píxeles distribuidas en 100 categorías semánticas.
+
+\subsection{Planteamiento experimental y selección de clases}
+
+Del conjunto de evaluación de CIFAR-100 se han seleccionado diez categorías que actúan como clases nuevas, agrupadas intencionadamente según su grado de proximidad visual y semántica para analizar posteriormente el comportamiento del modelo ante clases fáciles y difíciles de separar:
+
+\begin{itemize}
+    \item \textbf{Felinos (alta similitud visual):} \textit{tiger}, \textit{lion} y \textit{leopard}.
+    \item \textbf{Otros mamíferos:} \textit{elephant}, \textit{kangaroo} y \textit{camel}.
+    \item \textbf{Vehículos de dos ruedas (cercanos entre sí):} \textit{bicycle} y \textit{motorcycle}.
+    \item \textbf{Otros vehículos:} \textit{train} y \textit{rocket}.
+\end{itemize}
+
+Para garantizar una comparación justa entre las distintas configuraciones, las 100 imágenes disponibles por cada categoría se han dividido de forma disjunta en dos subconjuntos: un \textbf{support set} de 20 imágenes por clase (de donde se extraen aleatoriamente los $k$ ejemplos de apoyo en Few-Shot) y un \textbf{query set} compuesto por las 80 imágenes restantes de cada categoría ($10 \times 80 = 800$ imágenes de prueba en total).
+
+\subsection{Extracción de características}
+
+Como extractor de características congelado se emplea la arquitectura multimodal \textbf{CLIP ViT-B/32}, que proyecta tanto imágenes como secuencias de texto en un mismo espacio latente de dimensión $d = 512$ mediante un codificador visual $f_{\text{img}}(x)$ y un codificador textual $f_{\text{txt}}(t)$.
+
+
+\subsection{Resultados cuantitativos: Zero-Shot frente a Few-Shot}
+
+En el experimento \textbf{Zero-Shot (0-shot)}, no se utiliza ninguna imagen del banco de soporte. En su lugar, cada clase se representa mediante una plantilla descriptiva enriquecida con rasgos visuales (por ejemplo, \textit{``a photo of a tiger, a large striped wild cat''}) cuyo embedding textual actúa directamente como prototipo de clase.
+
+En el experimento \textbf{Few-Shot ($k$-shot)}, se evalúan tamaños de soporte $k \in \{1, 5, 10, 20\}$. Para medir la estabilidad del método ante la elección aleatoria de los ejemplos de apoyo, cada configuración se ejecuta a lo largo de 15 episodios independientes, calculando la precisión media y su desviación típica sobre las 800 imágenes del \textit{query set}. Los resultados obtenidos se recogen en la Tabla~\ref{tab:resultados_zsl_fsl} y se ilustran en la Figura~\ref{fig:comparativa_zsl_fsl}.
+
+\begin{table}[H]
+    \centering
+    \caption{Precisión (\textit{accuracy}) obtenida sobre las 800 imágenes de consulta en CIFAR-100 comparando Zero-Shot (descripción textual) frente a Few-Shot prototípico (media $\pm$ desviación típica en 15 episodios).}
+    \label{tab:resultados_zsl_fsl}
+    \begin{tabular}{lcc}
+        \toprule
+        \textbf{Estrategia} & \textbf{Ejemplos visuales ($k$)} & \textbf{Precisión (\textit{Accuracy})} \\
+        \midrule
+        Zero-Shot (CLIP texto) & 0  & $0.8087$ \\
+        Few-Shot (1-shot)      & 1  & $0.5408 \pm 0.0578$ \\
+        Few-Shot (5-shot)      & 5  & $0.7420 \pm 0.0244$ \\
+        Few-Shot (10-shot)     & 10 & $0.7780 \pm 0.0166$ \\
+        Few-Shot (20-shot)     & 20 & $0.7937 \pm 0.0000$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+% --- IMAGEN 1: Curva comparativa Zero-Shot vs k-shot ---
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{img/Comparacion.png}
+    \caption{Evolución de la precisión en Few-Shot Learning al incrementar el número de ejemplos de soporte ($k$) frente a la línea base de clasificación Zero-Shot mediante texto.}
+    \label{fig:comparativa_zsl_fsl}
+\end{figure}
+
+Los resultados permiten extraer tres conclusiones experimentales relevantes:
+\begin{enumerate}
+    \item \textbf{Superioridad del anclaje semántico en imágenes de baja resolución:} La clasificación Zero-Shot alcanza una precisión del \textbf{80.87 \%} sin haber observado una sola imagen de estas categorías, superando al escenario 1-shot visual ($54.08 \%$) e incluso situándose ligeramente por encima de 20-shot ($79.37 \%$). Cuando las imágenes tienen una resolución limitada ($32 \times 32$ píxeles), el ruido visual de unas pocas muestras degrada los centroides, mientras que la descripción textual aprovecha directamente la estructura semántica aprendida por CLIP durante su preentrenamiento masivo.
+    \item \textbf{Reducción de la varianza con el tamaño del soporte:} En 1-shot se registra una desviación típica elevada ($\pm 0.0578$), ya que seleccionar un único ejemplo atípico o con encuadre desfavorable desplaza el prototipo hacia una región errónea. Al promediar $k=5$ muestras, la precisión da un salto de un 20\% y la desviación típica se reduce a menos de la mitad ($\pm 0.0244$).
+    \item \textbf{Rendimientos decrecientes y convergencia:} Entre $k=5$ y $k=10$ la mejora se modera (+3.60 \%, alcanzando el $77.80 \% \pm 0.0166$), y al llegar a $k=20$ se estabiliza en el $79.37 \%$. Cabe destacar que la desviación típica nula ($\pm 0.0000$) en 20-shot responde al diseño experimental: al disponerse de un banco de soporte de 20 imágenes por clase con muestreo sin reemplazo, los 15 episodios utilizan exactamente el conjunto completo de soporte, produciendo un centroide determinista.
+\end{enumerate}
+
+\subsection{Análisis geométrico del espacio de representación y errores}
+
+Para ver la distribución de los datos aprendidos se ha aplicado un PCA, para asi poder graficarlo.
+% --- IMAGEN 2: Proyección PCA 2D ---
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{img/PCA.png}
+    \caption{Proyección PCA en dos dimensiones del espacio de embeddings de CLIP. Se representan las muestras de consulta ($\bullet$), los centroides visuales de 5-shot ($\bigstar$) y los prototipos generados a partir de descripciones textuales ($\blacktriangle$).}
+    \label{fig:espacio_pca_clip}
+\end{figure}
+
+En la gráfica se ve que el modelo separa bien los dos grandes grupos de clases a lo largo del eje horizontal (\textit{PC1}): los vehículos quedan a la izquierda ($\text{PC1} < 0$, con las bicicletas y motos abajo y los trenes y cohetes arriba) y los animales a la derecha ($\text{PC1} > 0$), aunque bastante mezclados entre sí. Por otro lado, mientras que los centroides visuales de 5-shot ($\star$) caen justo en el centro de sus grupos, los prototipos de texto ($\triangle$) aparecen desplazados hacia arriba y a la izquierda. Esto pasa por lo que en modelos como CLIP se conoce como \textit{modality gap}: los embeddings de texto y los de imagen no caen exactamente en la misma zona del espacio, sino en dos zonas paralelas separadas por una distancia fija. Aun así, como mantienen la misma posición relativa entre clases y estas dos primeras componentes solo recogen el $21.0\%$ de la varianza total ($13.8\%$ en \textit{PC1} y $7.2\%$ en \textit{PC2}), en el espacio original de $512$ dimensiones el modelo sigue distinguiendo bien las categorías y logra ese $80.87\%$ de acierto.
+% --- IMAGEN 3: Matriz de confusión ---
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{img/confusion.png}
+    \caption{Matriz de confusión de la clasificación Zero-Shot sobre las diez clases evaluadas.}
+    \label{fig:matriz_confusion_zsl}
+\end{figure}
+
+Este comportamiento se confirma en la matriz de confusión de la Figura~\ref{fig:matriz_confusion_zsl}. Los aciertos son casi totales en categorías estructuralmente distintivas como \textit{rocket}, \textit{train} o \textit{elephant}, mientras que la mayor parte de los errores se concentran entre los animales, los cuales comparten una similitud morfológica donde la baja resolución de CIFAR-100 dificulta distinguir detalles finos como el patrón del pelaje o la presencia de motor.
+
+\section{Técnicas relacionadas}
+
+El \textit{few-shot} y el \textit{zero-shot learning} no son las únicas formas de enfrentarse a la escasez de etiquetas. Dentro del mismo problema existen otras dos estrategias habituales que atacan el cuello de botella desde ángulos distintos:
+
+\begin{itemize}
+    \item \textbf{Pseudo-labeling:} Parte de un conjunto muy pequeño de ejemplos etiquetados junto con una gran cantidad de datos sin etiquetar. En lugar de descartar los datos sin etiqueta, el modelo aprovecha cómo se distribuyen en el espacio de entrada para intuir por dónde debe pasar la frontera de decisión, asumiendo que los puntos cercanos o agrupados en un mismo clúster suelen compartir clase, por tanto los etiqueta como si perteneciesen a ese clúster, y después se reentrena con los nuevos datos etiquetados y se repite el proceso
+    \item \textbf{Aprendizaje activo (\textit{Active Learning}):} Parte de la idea de que no todos los ejemplos aportan la misma información. En este enfoque, el modelo analiza los datos sin etiquetar y selecciona únicamente aquellos en los que tiene más dudas, los que caen cerca de la frontera de decisión para pedírselos a un experto humano (\textit{oráculo}). De esta manera solo se etiquetan los ejemplos donde el modelo duda más.
+\end{itemize}
+
+La principal diferencia frente a los métodos estudiados en este trabajo está en el reentrenamiento y en la aparición de clases nuevas. Tanto el \textit{pseudo-labeling} como el \textit{active learning} están pensados para mejorar un clasificador sobre un conjunto fijo de clases reentrenando el modelo con nuevos datos. Por el contrario, el \textit{few-shot} y el \textit{zero-shot} permiten incorporar categorías completamente nuevas sin tocar los pesos de la red, apoyándose en representaciones ya aprendidas. En la práctica, estos enfoques no compiten entre sí y pueden combinarse según los recursos disponibles.
+
+\section{Conclusiones}
+
+En la mayoría de aplicaciones reales de aprendizaje automático, el principal obstáculo no es la falta de datos, sino el coste de etiquetarlos. Entrenar clasificadores tradicionales desde cero cuando apenas hay ejemplos o cuando aparecen categorías nuevas provoca sobreajuste y obliga a repetir todo el proceso de entrenamiento cada vez que cambia el problema.
+
+El \textit{few-shot} y el \textit{zero-shot learning} resuelven esta limitación cambiando el objetivo del aprendizaje, este paradigma lo que busca es separar los datos en un nuevo espacio de características, y a partir de ahí, clasificar consiste simplemente en comparar distancias o similitudes.
+
+Los experimentos realizados sobre CIFAR-100 con CLIP confirman este planteamiento en la práctica. Por un lado, el enfoque \textit{few-shot} demuestra que basta con promediar unos pocos ejemplos de apoyo para situar el prototipo de una clase nueva sin reentrenar la red, pasando de un $54.08\%$ de acierto en \textit{1-shot} a un $74.20\%$ en \textit{5-shot} y estabilizándose en torno al $79.37\%$ en \textit{20-shot}, al tiempo que se reduce la variabilidad debida a ejemplos atípicos. Por otro lado, el enfoque \textit{zero-shot} alcanza un $80.87\%$ de precisión sin ver ni una sola imagen de las clases nuevas, demostrando que una buena descripción textual puede sustituir por completo a los datos visuales cuando el modelo cuenta con un espacio semántico compartido.
+
+No obstante, ambos métodos tienen límites claros: si el espacio de embeddings no separa bien los rasgos relevantes, si los ejemplos de apoyo no son representativos o si las clases son demasiado parecidas entre sí (como ocurre entre distintos animales o vehículos de dos ruedas), las confusiones siguen apareciendo. En definitiva, estas técnicas no eliminan la necesidad de contar con buenos datos, sino que cambian el momento en que se aprovechan: la clave no está en acumular ejemplos nuevos para cada clase, sino en la calidad de la representación previa sobre la que se compara.
+\nocite{*}
+\printbibliography
+\end{document}

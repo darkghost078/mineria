@@ -1,0 +1,495 @@
+% =====================================================================
+%  Presentación: Few-shot y Zero-shot Learning
+%  Duración objetivo: 15 minutos (14 diapositivas + 1 de referencias)
+%  Compilar con:  pdflatex presentacion.tex   (dos veces si hay cambios)
+%  Las figuras fig1.png, fig2.png y fig3.png deben estar en la misma carpeta.
+% =====================================================================
+\documentclass[aspectratio=169,11pt]{beamer}
+
+% ---------- Idioma y codificación ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+
+% ---------- Paquetes ----------
+\usepackage{booktabs}          % tablas con líneas limpias
+\usepackage{amsmath}           % fórmulas
+\usepackage{tikz}              % diagramas
+\usepackage{pgfplots}          % gráfica de resultados
+\pgfplotsset{compat=1.16}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,calc}
+
+% ---------- Colores (tomados de la portada de la memoria) ----------
+\definecolor{indigo}{HTML}{2B2F7F}
+\definecolor{azul}{HTML}{4658B4}
+\definecolor{turquesa}{HTML}{0EAD9B}
+\definecolor{celeste}{HTML}{E8F4F6}
+\definecolor{gris}{HTML}{555555}
+
+\setbeamercolor{structure}{fg=indigo}
+\setbeamercolor{frametitle}{fg=indigo,bg=white}
+\setbeamercolor{title}{fg=indigo}
+\setbeamercolor{block title}{bg=azul,fg=white}
+\setbeamercolor{block body}{bg=celeste,fg=black}
+\setbeamercolor{alerted text}{fg=turquesa}
+\setbeamercolor{itemize item}{fg=turquesa}
+\setbeamercolor{itemize subitem}{fg=azul}
+
+% ---------- Aspecto general ----------
+\setbeamertemplate{navigation symbols}{}                 % quita los iconos de navegación
+\setbeamertemplate{itemize items}[circle]
+\setbeamerfont{frametitle}{series=\bfseries,size=\Large}
+\setbeamerfont{block title}{size=\normalsize,series=\bfseries}
+
+% Barra superior fina de color bajo el título
+\setbeamertemplate{frametitle}{%
+  \vspace{0.35em}
+  \insertframetitle\par
+  \vspace{-0.2em}
+  {\color{turquesa}\rule{\textwidth}{1.2pt}}
+}
+
+% Pie de página: autor, título corto y número de diapositiva
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox{%
+    \begin{beamercolorbox}[wd=.4\paperwidth,ht=2.4ex,dp=1ex,left,leftskip=1em]{footline}
+      \usebeamerfont{footline}\color{gris}\scriptsize David Martínez Molina
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.5\paperwidth,ht=2.4ex,dp=1ex,center]{footline}
+      \usebeamerfont{footline}\color{gris}\scriptsize Few-shot y Zero-shot Learning
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.1\paperwidth,ht=2.4ex,dp=1ex,right,rightskip=1em]{footline}
+      \usebeamerfont{footline}\color{gris}\scriptsize \insertframenumber{} / \inserttotalframenumber
+    \end{beamercolorbox}}%
+  \vskip0pt%
+}
+
+% ---------- Notas del orador ----------
+% Por defecto no se ven. Para verlas junto a cada diapositiva, cambia la línea siguiente por:
+%   \setbeameroption{show notes on second screen=right}
+\setbeameroption{hide notes}
+
+% ---------- Atajos de notación ----------
+\newcommand{\fimg}{f_{\mathrm{img}}}
+\newcommand{\ftxt}{f_{\mathrm{txt}}}
+
+% ---------- Datos de la portada ----------
+\title{Few-shot y Zero-shot Learning}
+\subtitle{Aprender con pocos datos comparando en un espacio de representación}
+\author{David Martínez Molina}
+\institute{Proyectos \textbullet{} Grado en Ingeniería Informática\\
+Escuela Politécnica Superior de Córdoba \textbullet{} Universidad de Córdoba}
+\date{Diciembre, 2026}
+
+\begin{document}
+
+% =====================================================================
+% 1. PORTADA  (~0:20)
+% =====================================================================
+\begin{frame}[plain]
+  \vspace{1.2cm}
+  \begin{center}
+    {\color{indigo}\Huge\bfseries Few-shot y Zero-shot Learning\par}
+    \vspace{0.3cm}
+    {\color{turquesa}\large Aprender con pocos datos comparando\\ en un espacio de representación\par}
+    \vspace{0.9cm}
+    {\color{turquesa}\rule{0.5\textwidth}{1.5pt}}\par
+    \vspace{0.6cm}
+    {\large David Martínez Molina}\par
+    \vspace{0.2cm}
+    {\small Proyectos \textbullet{} Grado en Ingeniería Informática\\
+    Escuela Politécnica Superior de Córdoba \textbullet{} Universidad de Córdoba\\
+    Diciembre, 2026}
+  \end{center}
+\end{frame}
+
+% =====================================================================
+% 2. EL PROBLEMA  (~1:00)
+% =====================================================================
+\begin{frame}{El problema: sobran datos, faltan etiquetas}
+  \note{El aprendizaje supervisado clásico asume muchos pares (x, y). En la práctica etiquetar es caro, lento y difícil: en medicina hace falta un diagnóstico experto y en imágenes, anotación manual. Con pocas etiquetas el modelo memoriza (overfitting), es frágil y generaliza mal. Además aparecen clases nuevas, como una enfermedad rara, y entrenar desde cero para cada una no es viable.}
+  \vspace{0.3cm}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Aprendizaje supervisado clásico}
+        Necesita muchos pares $(x, y)$
+      \end{block}
+      \vspace{0.3cm}
+      \begin{itemize}
+        \item Etiquetar es \textbf{caro, lento y difícil}
+        \item Los datos abundan; las etiquetas, no
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Con pocas etiquetas:}
+      \begin{itemize}
+        \item \emph{Overfitting}
+        \item Modelo frágil
+        \item Mala generalización
+      \end{itemize}
+      \textbf{Y aparecen clases nuevas}
+    \end{column}
+  \end{columns}
+  \vfill
+  \centering\alert{\large\textbf{El valor está en la representación ya aprendida}}
+  \vfill
+\end{frame}
+
+% =====================================================================
+% 3. APRENDER A COMPARAR  (~1:30)
+% =====================================================================
+\begin{frame}{Fundamento común: aprender a comparar}
+  \note{El extractor se obtiene entrenando un clasificador y quitándole la última capa. Cada entrada pasa a ser un vector: elementos parecidos quedan cerca y distintos lejos. Comparar píxeles no basta: en MNIST un 1 y un 7 se parecen, y lo que importa es la inclinación o el grosor. La euclídea mide la separación en línea recta; el coseno mide el ángulo entre vectores.}
+  \begin{center}
+  \begin{tikzpicture}[
+      node distance=1.0cm,
+      caja/.style={draw=azul,fill=celeste,rounded corners,minimum height=0.9cm,
+                   minimum width=2.2cm,align=center,font=\small},
+      flecha/.style={-{Stealth[length=2.5mm]},thick,color=indigo}]
+    \node[caja] (img) {Entrada\\$x$};
+    \node[caja,right=of img] (f) {Extractor\\$f$};
+    \node[caja,right=of f] (z) {Embedding\\$f(x)\in\mathbb{R}^d$};
+    \node[caja,right=of z,fill=turquesa!15] (cmp) {Comparar\\en el espacio};
+    \draw[flecha] (img) -- (f);
+    \draw[flecha] (f) -- (z);
+    \draw[flecha] (z) -- (cmp);
+  \end{tikzpicture}
+  \end{center}
+  \vspace{0.1cm}
+  \begin{columns}[T]
+    \begin{column}{0.44\textwidth}
+      \begin{itemize}
+        \item Extractor = clasificador \textbf{sin la última capa}
+        \item Parecido $\Rightarrow$ \textbf{cerca}
+        \item Mejor que comparar píxeles
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+      \begin{align*}
+        d_{\mathrm{euc}}(\mathbf{a},\mathbf{b}) &= \sqrt{\sum_{j=1}^{d}(a_j-b_j)^2}\\[0.3em]
+        \cos(\mathbf{a},\mathbf{b}) &= \frac{\mathbf{a}\cdot\mathbf{b}}{\|\mathbf{a}\|\,\|\mathbf{b}\|}
+      \end{align*}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+% 4. FEW-SHOT: DEFINICIÓN  (~0:45)
+% =====================================================================
+\begin{frame}{Few-shot learning}
+  \note{Reconocer una clase nueva con muy pocos ejemplos, típicamente de 1 a 5; con k ejemplos hablamos de k-shot. El support set define cada clase nueva; el query set contiene lo que queremos clasificar y sirve también para evaluar. No es entrenar con pocos datos, porque eso sobreajusta: es aprovechar una representación aprendida sobre otras clases para situar la clase nueva.}
+  \vspace{0.3cm}
+  \begin{block}{Definición}
+    Reconocer una clase nueva con \textbf{1 a 5 ejemplos} ($k$-shot)
+  \end{block}
+  \vspace{0.3cm}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{Support set}\\
+      Los ejemplos que \emph{definen} la clase
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Query set}\\
+      Lo que queremos \emph{clasificar}
+    \end{column}
+  \end{columns}
+  \vfill
+  \centering\alert{\large\textbf{No es entrenar con pocos datos:\\ es situar la clase en un espacio ya aprendido}}
+  \vfill
+\end{frame}
+
+% =====================================================================
+% 5. PROTOTIPOS  (~1:30)
+% =====================================================================
+\begin{frame}{Clasificación por prototipos}
+  \note{El prototipo es el vector medio de los embeddings del support set; no es una imagen real, sino un punto en el espacio de características. Para clasificar se mide la distancia de la muestra a todos los prototipos y se elige el más cercano. Con k mayor que 1 se reduce la dependencia de un ejemplo atípico, pero la mejora se estabiliza: pesa más la calidad de las muestras que su cantidad.}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+      \textbf{1. Prototipo} (vector medio)
+      \[
+        c_k = \frac{1}{|S_k|}\sum_{x_i\in S_k} f(x_i)
+      \]
+      \textbf{2.} Distancia a \textbf{todos} los prototipos\\[0.5em]
+      \textbf{3. Clase más cercana}
+      \[
+        \hat{y} = \arg\min_k \; d\big(f(x),\,c_k\big)
+      \]
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \vspace{0.3cm}
+      \begin{block}{Ventaja principal}
+        Clase nueva = \textbf{calcular un prototipo}\par\medskip
+        \textbf{Sin reentrenar} el extractor
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+% 6. ZERO-SHOT  (~1:15)
+% =====================================================================
+\begin{frame}{Zero-shot learning}
+  \note{Es el límite del few-shot: ningún ejemplo de la clase nueva. El papel del support set lo asume el conocimiento externo: atributos, descripciones o texto. No es aprender sin datos, sino no necesitar datos de la clase nueva: antes hubo que aprender, con muchos datos, un espacio donde los conceptos se relacionan. Ejemplo clásico: si el modelo conoce caballo y rayas blancas y negras, puede construir cebra sin haberla visto.}
+  \vspace{0.3cm}
+  \begin{block}{Definición}
+    Reconocer una clase nueva \textbf{sin ningún ejemplo}
+  \end{block}
+  \vspace{0.3cm}
+  \begin{itemize}
+    \item El \textbf{conocimiento} (texto, atributos) sustituye a los datos
+    \item \textbf{Espacio compartido:} imágenes y palabras son comparables
+    \item \emph{caballo} + \emph{rayas} $\Rightarrow$ \emph{cebra}
+  \end{itemize}
+\end{frame}
+
+% =====================================================================
+% 7. CLIP  (~0:45)
+% =====================================================================
+\begin{frame}{CLIP: zero-shot con imagen y texto}
+  \note{CLIP (Radford et al., 2021) entrena un codificador de imágenes y otro de texto para emparejar cada imagen con su descripción. En la prueba, el codificador de texto genera un clasificador zero-shot a partir de los nombres o descripciones de las clases: se elige la descripción más parecida a la imagen.}
+  \begin{center}
+  \begin{tikzpicture}[
+      node distance=0.9cm,
+      caja/.style={draw=azul,fill=celeste,rounded corners,minimum height=0.8cm,
+                   minimum width=2.4cm,align=center,font=\small},
+      flecha/.style={-{Stealth[length=2.5mm]},thick,color=indigo}]
+    \node[caja] (img) {Imagen $x$};
+    \node[caja,below=0.5cm of img] (txt) {Descripción $t_k$\\``a photo of a tiger''};
+    \node[caja,right=of img] (fi) {Codificador\\visual $\fimg$};
+    \node[caja,right=of txt] (ft) {Codificador\\textual $\ftxt$};
+    \node[caja,fill=turquesa!15] (sim) at ($(fi.east)!0.5!(ft.east)+(2.6,0)$) {Similitud\\coseno};
+    \draw[flecha] (img) -- (fi);
+    \draw[flecha] (txt) -- (ft);
+    \draw[flecha] (fi) -- (sim);
+    \draw[flecha] (ft) -- (sim);
+  \end{tikzpicture}
+  \end{center}
+  \vspace{0.2cm}
+  \[
+    \hat{y} = \arg\max_k \; \cos\big(\fimg(x),\,\ftxt(t_k)\big)
+  \]
+  \centering\alert{\textbf{Una clase nueva solo necesita su descripción}}
+\end{frame}
+
+% =====================================================================
+% 8. COMPARATIVA  (~0:45)
+% =====================================================================
+\begin{frame}{Comparativa: few-shot frente a zero-shot}
+  \note{Ambos clasifican comparando en un espacio de representación aprendido previamente y permiten añadir clases sin reentrenar. Se diferencian en qué usan para situar la clase: unos pocos ejemplos o una descripción. La elección depende de lo disponible: si hay ejemplos, few-shot; si no hay ninguno pero la clase puede describirse, zero-shot.}
+  \centering
+  \vspace{0.3cm}
+  \renewcommand{\arraystretch}{1.6}
+  \begin{tabular}{@{}p{3.2cm}p{4.2cm}p{4.6cm}@{}}
+    \toprule
+    & \textbf{Few-shot} & \textbf{Zero-shot} \\
+    \midrule
+    Ejemplos & 1 a 5 por clase & Ninguno \\
+    Base & Ejemplos de apoyo & Descripción de la clase \\
+    Mecanismo & Distancia a prototipos & Similitud con el texto \\
+    Requisito & Representación rica & Espacio imagen--texto compartido \\
+    \bottomrule
+  \end{tabular}
+  \vfill
+  \alert{\large\textbf{En ambos, el valor está en lo que el modelo ya sabe}}
+  \vfill
+\end{frame}
+
+% =====================================================================
+% 9. DISEÑO EXPERIMENTAL  (~1:15)
+% =====================================================================
+\begin{frame}{Caso práctico: diseño experimental}
+  \note{Usamos CIFAR-100, imágenes en color de 32x32 píxeles, y elegimos 10 clases nuevas agrupadas por proximidad visual para tener casos fáciles y difíciles. Cada clase tiene 100 imágenes, divididas de forma disjunta: 20 de support set, de donde salen los k ejemplos, y 80 de query, es decir 800 imágenes de prueba. El extractor es CLIP ViT-B/32 congelado, con embeddings de 512 dimensiones. En zero-shot el prototipo es el embedding de una descripción como a photo of a tiger, a large striped wild cat. En few-shot se prueban k de 1, 5, 10 y 20, con 15 episodios aleatorios para medir la estabilidad.}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{CIFAR-100}, 10 clases nuevas:
+      \begin{itemize}
+        \item Felinos: \emph{tiger, lion, leopard}
+        \item Mamíferos: \emph{elephant, kangaroo, camel}
+        \item Dos ruedas: \emph{bicycle, motorcycle}
+        \item Otros: \emph{train, rocket}
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \textbf{Partición por clase}
+      \begin{itemize}
+        \item Support: 20
+        \item Query: 80 $\Rightarrow$ \textbf{800 imágenes}
+      \end{itemize}
+      \textbf{Extractor:} CLIP ViT-B/32\\[0.4em]
+      \textbf{Few-shot:} $k\in\{1,5,10,20\}$, 15 episodios
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+% 10. RESULTADOS  (~1:45)
+% =====================================================================
+\begin{frame}{Resultados: zero-shot frente a few-shot}
+  \note{El zero-shot alcanza 80,87 por ciento sin ver ninguna imagen, supera al 1-shot y queda ligeramente por encima del 20-shot. Pasar de 1 a 5 ejemplos sube unos 20 puntos y la desviación típica se reduce a menos de la mitad, porque un solo ejemplo atípico desplaza el prototipo. De 5 a 20 los rendimientos son decrecientes. La desviación cero en 20-shot se debe al diseño: los 15 episodios usan exactamente las 20 imágenes del support set.}
+  \begin{columns}[c]
+    \begin{column}{0.46\textwidth}
+      \renewcommand{\arraystretch}{1.3}
+      \begin{tabular}{@{}lcc@{}}
+        \toprule
+        \textbf{Estrategia} & $k$ & \textbf{Accuracy} \\
+        \midrule
+        Zero-shot (texto) & 0 & \textbf{0,8087} \\
+        1-shot  & 1  & 0,5408 $\pm$ 0,0578 \\
+        5-shot  & 5  & 0,7420 $\pm$ 0,0244 \\
+        10-shot & 10 & 0,7780 $\pm$ 0,0166 \\
+        20-shot & 20 & 0,7937 $\pm$ 0,0000 \\
+        \bottomrule
+      \end{tabular}
+      \vspace{0.1cm}
+      \begin{itemize}
+        \item Zero-shot supera a 1-shot y a 20-shot
+        \item 1 $\rightarrow$ 5 ejemplos: \textbf{+20 puntos}
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[
+            width=7.3cm, height=5.6cm,
+            xlabel={Ejemplos de soporte por clase ($k$)},
+            ylabel={Accuracy},
+            xmin=0, xmax=21, ymin=0.45, ymax=0.88,
+            xtick={1,5,10,20},
+            ytick={0.5,0.6,0.7,0.8},
+            grid=both, grid style={gray!25},
+            tick label style={font=\scriptsize},
+            label style={font=\scriptsize},
+            legend style={font=\scriptsize, at={(0.97,0.05)}, anchor=south east},
+          ]
+          \addplot[color=azul, mark=*, thick,
+            error bars/.cd, y dir=both, y explicit]
+            coordinates {(1,0.5408) +- (0,0.0578)
+                         (5,0.7420) +- (0,0.0244)
+                         (10,0.7780) +- (0,0.0166)
+                         (20,0.7937) +- (0,0.0)};
+          \addlegendentry{Few-shot (media $\pm$ desv.)}
+          \addplot[color=red!70!black, dashed, thick, domain=0:21] {0.8087};
+          \addlegendentry{Zero-shot (0,8087)}
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+% 11. PCA  (~1:15)
+% =====================================================================
+\begin{frame}{Geometría del espacio de embeddings (PCA)}
+  \note{PC1 separa los vehículos, a la izquierda, de los animales, a la derecha, que aparecen bastante mezclados. Los centroides visuales de 5-shot, las estrellas, caen en el centro de sus nubes; los prototipos de texto, los triángulos, aparecen desplazados arriba y a la izquierda. Es el modality gap: en modelos como CLIP los embeddings de texto y de imagen ocupan zonas distintas del espacio, aunque conservan la posición relativa entre clases. Ojo: PC1 y PC2 solo recogen el 21,0 por ciento de la varianza, 13,8 y 7,2, así que en las 512 dimensiones la separación es mejor.}
+  \begin{columns}[c]
+    \begin{column}{0.54\textwidth}
+      \centering
+      \includegraphics[height=6.2cm]{fig2.png}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \begin{itemize}
+        \item \textbf{PC1} separa vehículos y animales
+        \item Prototipos de texto ($\blacktriangle$) desplazados: \alert{\emph{modality gap}}
+        \item PC1 + PC2: solo \textbf{21\,\%} de la varianza
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+% 12. MATRIZ DE CONFUSIÓN  (~1:00)
+% =====================================================================
+\begin{frame}{¿Dónde falla el zero-shot?}
+  \note{Los vehículos casi no fallan: train 79 de 80, rocket 78, bicycle 76 y motorcycle 75. Los errores se concentran en los animales, que comparten similitud morfológica, y la resolución de 32x32 impide ver detalles como el pelaje. Camel actúa de atractor: recibe entre 13 y 19 imágenes de cada felino, de elephant y de kangaroo. El caso más débil es leopard, con solo 27 aciertos de 80. En total 647 de 800, es decir 80,87 por ciento.}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}[x=0.5cm,y=0.5cm]
+        % Filas = clase real, columnas = clase predicha (800 imágenes, 80 por clase)
+        \foreach \row [count=\i] in {
+          {55,4,1,0,5,13,0,0,1,1},
+          {0,55,0,0,6,19,0,0,0,0},
+          {9,11,27,0,13,19,0,0,0,1},
+          {0,1,0,64,1,13,1,0,0,0},
+          {2,0,0,0,64,14,0,0,0,0},
+          {0,2,0,2,1,74,1,0,0,0},
+          {0,0,0,0,0,0,76,3,0,1},
+          {0,0,0,0,1,2,2,75,0,0},
+          {0,0,0,0,0,0,0,0,79,1},
+          {0,0,0,0,1,1,0,0,0,78}} {
+          \foreach \v [count=\j] in \row {
+            \pgfmathtruncatemacro{\pc}{min(100,round(\v*100/80))}
+            \pgfmathtruncatemacro{\claro}{ifthenelse(\v>40,1,0)}
+            \ifnum\claro=1
+              \node[fill=azul!\pc!white,text=white,minimum size=0.5cm,inner sep=0,font=\scriptsize] at (\j,-\i) {\v};
+            \else
+              \node[fill=azul!\pc!white,minimum size=0.5cm,inner sep=0,font=\scriptsize] at (\j,-\i) {\v};
+            \fi
+          }
+        }
+        \foreach \c [count=\k] in {tiger,lion,leopard,elephant,kangaroo,camel,bicycle,motorcycle,train,rocket} {
+          \node[anchor=east,font=\scriptsize] at (0.4,-\k) {\c};
+          \node[anchor=east,rotate=60,font=\scriptsize] at (\k+0.4,-10.7) {\c};
+        }
+        \node[font=\scriptsize,rotate=90] at (-3.8,-5.5) {Clase real};
+        \node[font=\scriptsize] at (5.5,-13.6) {Clase predicha};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{itemize}
+        \item \textbf{Vehículos:} casi perfectos
+        \item \textbf{Errores:} entre animales
+        \item \emph{Camel} actúa de ``atractor''
+        \item \emph{Leopard}: solo 27/80
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+% 13. TÉCNICAS RELACIONADAS  (~0:30)
+% =====================================================================
+\begin{frame}{Técnicas relacionadas}
+  \note{En pseudo-labeling hay pocos datos etiquetados y muchos sin etiquetar: el modelo etiqueta los segundos con sus predicciones más seguras y reentrena. En aprendizaje activo el modelo selecciona los ejemplos donde más duda y se los pide a un experto, el oráculo. Ambos mejoran un clasificador sobre clases fijas reentrenándolo; few-shot y zero-shot incorporan clases nuevas sin tocar los pesos. No compiten: pueden combinarse.}
+  \vspace{0.3cm}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Pseudo-labeling}
+        El modelo etiqueta con sus predicciones más seguras y reentrena
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Aprendizaje activo}
+        El modelo pide a un experto las etiquetas donde más duda
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vfill
+  \centering\alert{\large\textbf{Mejoran clases fijas; few/zero-shot añaden clases nuevas}}
+  \vfill
+\end{frame}
+
+% =====================================================================
+% 14. CONCLUSIONES  (~1:00)
+% =====================================================================
+\begin{frame}{Conclusiones}
+  \note{El obstáculo real no es la falta de datos sino el coste de etiquetarlos. Few-shot y zero-shot cambian el objetivo: aprender una buena representación y clasificar comparando. En CIFAR-100 con CLIP: few-shot pasa de 54,08 por ciento en 1-shot a 74,20 en 5-shot y 79,37 en 20-shot; zero-shot llega a 80,87 sin ver una sola imagen. Los límites: un espacio que no separe bien, ejemplos poco representativos o clases muy parecidas.}
+  \begin{itemize}
+    \item El cuello de botella es la \textbf{etiqueta}, no el dato
+    \item Se aprende una \textbf{representación} y se clasifica \textbf{comparando}
+    \item CIFAR-100 + CLIP:
+      \begin{itemize}
+        \item 5-shot: 74,20\,\%
+        \item 20-shot: 79,37\,\%
+        \item Zero-shot: \textbf{80,87\,\%}
+      \end{itemize}
+    \item Límites: mala representación, ejemplos poco representativos, clases parecidas
+  \end{itemize}
+  \vfill
+  \centering\alert{\large\textbf{La clave no es el dato, es la representación}}
+  \vfill
+\end{frame}
+
+
+
+\end{document}
