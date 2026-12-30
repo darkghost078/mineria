@@ -1,0 +1,38 @@
+\begin{thebibliography}{1}
+
+\bibitem{agrawal1993}
+Rakesh Agrawal, Tomasz Imielinski, and Arun Swami.
+\newblock Mining association rules between sets of items in large databases.
+\newblock In {\em Proceedings of the 1993 ACM SIGMOD International Conference
+  on Management of Data}, pages 207--216, 1993.
+
+\bibitem{agrawal1994}
+Rakesh Agrawal and Ramakrishnan Srikant.
+\newblock Fast algorithms for mining association rules in large databases.
+\newblock In {\em Proceedings of the 20th International Conference on Very
+  Large Data Bases (VLDB)}, pages 487--499, 1994.
+
+\bibitem{enunciado3}
+{Departamento de Informática y Análisis Numérico}.
+\newblock Práctica 3: Reglas de asociación.
+\newblock Enunciado de la práctica, asignatura Minería de Datos, Universidad
+  de Córdoba, 2026.
+
+\bibitem{uci}
+Dheeru Dua and Casey Graff.
+\newblock {UCI} machine learning repository.
+\newblock {\em University of California, Irvine, School of Information and
+  Computer Sciences}, 2017.
+
+\bibitem{apyori}
+Yuichiro Kaneko.
+\newblock apyori: Simple apriori algorithm implementation in pure python.
+\newblock Paquete de Python, 2016.
+
+\bibitem{mlxtend}
+Sebastian Raschka.
+\newblock mlxtend: Providing machine learning and data science utilities and
+  extensions to python's scientific computing stack.
+\newblock {\em Journal of Open Source Software}, 3(24):638, 2018.
+
+\end{thebibliography}

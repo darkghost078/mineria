@@ -1,0 +1,5 @@
+wittgenstein
+pandas
+scikit-learn
+scipy
+matplotlib

@@ -1,0 +1,16 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {figure}{\numberline {1}{\ignorespaces Box plots de los atributos estandarizados (ejercicio 2).}}{7}{figure.caption.12}%
+\contentsline {figure}{\numberline {2}{\ignorespaces Box plots de los 30 atributos estandarizados de \emph {wdbc}.}}{8}{figure.caption.13}%
+\contentsline {figure}{\numberline {3}{\ignorespaces Box plots de \emph {iris} por clase ($0$: setosa, $1$: versicolor, $2$: virginica).}}{8}{figure.caption.14}%
+\contentsline {figure}{\numberline {4}{\ignorespaces Matriz de dispersión de \emph {iris} coloreada por clase (ejercicio 3).}}{9}{figure.caption.15}%
+\contentsline {figure}{\numberline {5}{\ignorespaces Matriz de dispersión de \emph {wine} (6 variables más informativas).}}{9}{figure.caption.16}%
+\contentsline {figure}{\numberline {6}{\ignorespaces Matriz de dispersión de \emph {wdbc} (6 variables más informativas).}}{10}{figure.caption.17}%
+\contentsline {figure}{\numberline {7}{\ignorespaces Matriz de dispersión de \emph {pima} (6 variables más informativas).}}{10}{figure.caption.18}%
+\contentsline {figure}{\numberline {8}{\ignorespaces Matriz de dispersión de \emph {hepatitis} (6 variables más informativas).}}{11}{figure.caption.19}%
+\contentsline {figure}{\numberline {9}{\ignorespaces Correlación entre variables (ejercicio 4).}}{12}{figure.caption.20}%
+\contentsline {figure}{\numberline {10}{\ignorespaces Correlación entre las 30 variables de \emph {wdbc}.}}{13}{figure.caption.21}%
+\contentsline {figure}{\numberline {11}{\ignorespaces Correlación entre instancias (primeras 60 ordenadas por clase, ejercicio 5).}}{14}{figure.caption.22}%
+\contentsline {figure}{\numberline {12}{\ignorespaces Correlación entre instancias de \emph {wdbc} (primeras 60 ordenadas por clase).}}{15}{figure.caption.23}%
+\contentsline {figure}{\numberline {13}{\ignorespaces Correlación entre variables por clase en \emph {iris}, \emph {pima} y \emph {wine} (ejercicio 6).}}{16}{figure.caption.24}%
+\contentsline {figure}{\numberline {14}{\ignorespaces Correlación entre instancias por clase en \emph {iris} y \emph {wine} (primeras 40 de cada clase).}}{17}{figure.caption.25}%
+\contentsline {figure}{\numberline {15}{\ignorespaces Coordenadas paralelas de \emph {iris}: orden original (arriba) y reordenado (abajo, ejercicio 7).}}{18}{figure.caption.26}%

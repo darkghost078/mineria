@@ -1,0 +1,26 @@
+\begin{thebibliography}{1}
+
+\bibitem{car}
+Car evaluation data set.
+\newblock UCI Machine Learning Repository, 1997.
+
+\bibitem{enunciado3}
+{Departamento de Informática y Análisis Numérico}.
+\newblock Práctica 3: Reglas de asociación.
+\newblock Enunciado de la práctica, asignatura Minería de Datos, Universidad
+  de Córdoba, 2026.
+
+\bibitem{bank}
+Bamshad Mobasher.
+\newblock Bank data (bank-data-final).
+\newblock School of {CTI}, DePaul University, 2006.
+
+\bibitem{store_data}
+Store data: transacciones de compra en una tienda.
+\newblock Conjunto de datos de 7501 cestas suministrado en la práctica, 2026.
+
+\bibitem{titanic}
+Titanic: Machine learning from disaster.
+\newblock Kaggle, 2012.
+
+\end{thebibliography}

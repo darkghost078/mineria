@@ -1,0 +1,10 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {table}{\numberline {1}{\ignorespaces Conjuntos de datos seleccionados (ejercicio 1).}}{1}{table.caption.3}%
+\contentsline {table}{\numberline {2}{\ignorespaces Error de clasificación sobre los datos originales, media $\pm $ desviación típica (ejercicio 2).}}{2}{table.caption.4}%
+\contentsline {table}{\numberline {3}{\ignorespaces Efecto de la normalización y la estandarización sobre el error (ejercicio 3).}}{3}{table.caption.5}%
+\contentsline {table}{\numberline {4}{\ignorespaces Error del árbol / del vecino según el número de componentes de PCA (ejercicio 4).}}{3}{table.caption.6}%
+\contentsline {table}{\numberline {5}{\ignorespaces Error medio $\pm $ desviación típica con el $10$\,\% de entrenamiento (ejercicio 5).}}{4}{table.caption.7}%
+\contentsline {table}{\numberline {6}{\ignorespaces Imputación de valores perdidos en \emph {hepatitis}, media $\pm $ desviación típica (ejercicio 6).}}{4}{table.caption.8}%
+\contentsline {table}{\numberline {7}{\ignorespaces Error del árbol / del vecino según el método y el número de atributos seleccionados en \emph {wdbc} (ejercicio 7).}}{5}{table.caption.9}%
+\contentsline {table}{\numberline {8}{\ignorespaces Efecto de la discretización sobre el error (ejercicio 8).}}{6}{table.caption.10}%
+\contentsline {table}{\numberline {9}{\ignorespaces Transformación previa de los datos (ejercicio 1).}}{6}{table.caption.11}%

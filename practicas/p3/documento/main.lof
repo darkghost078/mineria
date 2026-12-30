@@ -1,0 +1,5 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {figure}{\numberline {1}{\ignorespaces Lift de las 14 reglas obtenidas, con soporte y confianza anotados.}}{2}{figure.caption.4}%
+\contentsline {figure}{\numberline {2}{\ignorespaces Diez reglas de mayor lift para Titanic (arriba) y Bank (abajo), con soporte y confianza anotados.}}{5}{figure.caption.7}%
+\contentsline {figure}{\numberline {3}{\ignorespaces Distribución confianza--lift de las reglas de Titanic y Bank, con los dos \emph {top 5} destacados; el tamaño del punto representa el soporte.}}{8}{figure.caption.11}%
+\contentsline {figure}{\numberline {4}{\ignorespaces Número de reglas (escala logarítmica) y lift máximo en Bank para cada combinación de umbrales.}}{9}{figure.caption.13}%

@@ -1,0 +1,11 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {section}{\numberline {1}Reglas sobre store\_data.csv e importancia}{1}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Ejecución de \texttt {Assoc.py}}{1}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Interpretación y selección de reglas importantes}{3}{subsection.1.2}%
+\contentsline {section}{\numberline {2}Reglas sobre Titanic y Bank ordenadas por lift}{4}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Conjunto Titanic}{4}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Conjunto Bank (\texttt {bank-data-final})}{5}{subsection.2.2}%
+\contentsline {section}{\numberline {3}Reglas sobre un nuevo conjunto de datos}{6}{section.3}%
+\contentsline {section}{\numberline {4}Las 5 mejores reglas: confianza frente a lift}{8}{section.4}%
+\contentsline {section}{\numberline {5}Efecto del soporte y la confianza mínimos (opcional)}{10}{section.5}%
+\contentsline {section}{Bibliografía}{12}{figure.caption.13}%

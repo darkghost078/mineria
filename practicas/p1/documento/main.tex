@@ -1,0 +1,636 @@
+\documentclass[a4paper, 12pt,oneside]{article}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage[utf8]{inputenc}
+
+\usepackage{booktabs}
+\usepackage{tikz}
+
+\usepackage[spanish,linesnumbered,ruled,vlined]{algorithm2e}
+\SetKwFor{For}{Para}{hacer}{fin}
+\SetKwFor{ForEach}{Para cada}{hacer}{fin}
+\SetKwRepeat{Repeat}{Repetir}{hasta}
+\SetKwIF{If}{ElseIf}{Else}{Si}{entonces}{si no, si}{si no}{fin}
+\SetKw{KwTo}{hasta}
+\SetKw{Return}{Devolver}
+\SetKwInput{KwIn}{Entrada}
+\SetKwInput{KwOut}{Salida}
+
+
+\SetAlFnt{\small}                 % letra más pequeña dentro del algoritmo
+\SetInd{0.3em}{0.8em}             % sangría más estrecha
+\SetAlgoInsideSkip{}              % quita el espacio interno arriba/abajo
+\setlength{\algomargin}{1em}
+\setlength{\interspacetitleruled}{0pt}
+
+
+\usepackage[left = 35mm, right = 25mm, top = 25mm, height = 206mm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+
+\usepackage[skip=12pt,font=small]{caption}  %Tamaño de la leyenda
+\usepackage{subcaption}
+\usepackage{amsmath}
+\usepackage{afterpage}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[usenames,dvipsnames,svgnames,table]{xcolor}
+\usepackage{float}
+\usepackage{eurosym}
+\usepackage{enumitem}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{url}
+\usepackage{appendix}
+\usepackage[hidelinks]{hyperref}%para el hiperlink de las seccioness
+
+
+
+
+% FONTs
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}           % Needed for new symbols like € ?
+
+\usepackage[scaled]{berasans} % Font for the cover similar to Vera 33
+%\renewcommand*\familydefault{\sfdefault}  %% To use as the base font of the document is to be sans serif
+
+\usepackage{datetime}
+%\newdateformat{monthyeardate}{\monthname, \THEYEAR}
+\newcommand\Monthname[1][EMPTY]{
+  \ifnum1=#1Enero\else
+  \ifnum2=#1Febrero\else
+  \ifnum3=#1Marzo\else
+  \ifnum4=#1Abril\else
+  \ifnum5=#1Mayo\else
+  \ifnum6=#1Junio\else
+  \ifnum7=#1Julio\else
+  \ifnum8=#1Agosto\else
+  \ifnum9=#1Septiembre\else
+  \ifnum10=#1Octubre\else
+  \ifnum11=#1Noviembre\else
+  \ifnum12=#1Diciembre\else
+  \fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi
+}
+\newdateformat{monthyeardate}{%
+  \Monthname[\THEMONTH], \THEYEAR}
+%\newdateformat{monthyeardate}{\Monthname[\THEMONTH], \THEYEAR}
+
+% Entorno para código
+\newenvironment{code}{\captionsetup{type=listing}}{}    
+  
+ 
+
+\newfloat{diagrama}{htbp}{loc}
+\floatname{diagrama}{Diagrama}
+\newcommand{\listofdiagrams}{\listof{diagrama}{Índice de Diagramas de Flujo}}
+
+
+\graphicspath{ {Imagenes/}{../figuras/} }
+
+
+\input{Configuracion/confg_colores}
+
+%----------------------------------------------------------------------------------------
+%	ENCABEZADOS Y PIE DE PAGINA
+%----------------------------------------------------------------------------------------
+
+\pagestyle{fancy}
+	\fancypagestyle{cuerpo}{
+      \fancyfoot{}
+      \fancyfoot[L]{\Autor} %Autor
+      \fancyfoot[C]{}
+      \fancyfoot[R]{- \thepage \ -}
+      \fancyhead{}
+      \fancyhead[L]{\leftmark} %Nombre del documento
+      \fancyhead[R]{\includegraphics[height=1.8cm]{logo_uco}} %Logo Universidad
+      \renewcommand{\headrulewidth}{0.4pt}
+      \renewcommand{\footrulewidth}{0.4pt}
+      \setlength{\headheight}{65pt}
+    }
+    \fancypagestyle{índice}{
+      \fancyfoot{}
+      \fancyfoot[L]{\Autor} %Autor
+      \fancyfoot[R]{- \thepage \ -} %Asignatura
+      \fancyhead{}
+      \fancyhead[L]{\Titulo} %Nombre del documento
+      \fancyhead[R]{\includegraphics[height=1.8cm]{logo_uco}} %Logo
+      \renewcommand{\headrulewidth}{0.4pt}
+      \renewcommand{\footrulewidth}{0.4pt}
+      \setlength{\headheight}{65pt}
+      }
+      
+    \fancypagestyle{plain}{% % <-- this is new
+     \fancyfoot{}
+      \fancyfoot[L]{\Autor} %Autor
+      \fancyfoot[C]{} %ecc
+      \fancyfoot[R]{- \thepage \ -}
+      \fancyhead{}
+      \fancyhead[L]{\leftmark} %Nombre del documento
+      \fancyhead[R]{\includegraphics[height=1.8cm]{logo_uco}} %Logo Universidad
+      \renewcommand{\headrulewidth}{0.4pt}
+      \renewcommand{\footrulewidth}{0.4pt}
+      \setlength{\headheight}{65pt}
+    }
+  
+\setcounter{secnumdepth}{4}
+\pagestyle{empty}
+
+
+%%%%%%%%%
+% ANEXO %
+%%%%%%%%%
+
+% Para que ponga ANEXO en vez de APENDICE
+ \addto\captionsspanish{\renewcommand{\appendixname}{Anexo}} %para que ponga anexo y no apéndice.
+
+\raggedbottom  % Quita huecos grandes en blanco
+\emergencystretch=2em % Evita líneas demasiado largas con identificadores de código
+\begin{document}
+
+%%%%%%%%%%%
+% PORTADA %
+%%%%%%%%%%%
+\input{Portada/cover}
+\cleardoublepage
+
+
+%%%%%%%%%%%%%%
+% DEDICATORIA %
+%%%%%%%%%%%%%%
+\pagenumbering{Roman} % para comenzar la numeracion de paginas en numeros romanos
+\pagestyle{índice}
+\thispagestyle{índice}
+
+
+%%%%%%%%%%%%%%%%%%%%%%
+% RESUMEN Y ABSTRACT %
+%%%%%%%%%%%%%%%%%%%%%%
+%\input{0_resumen_y_abstract}
+
+%%%%%%%%%%%%%%%%%%
+% índice GENERAL %
+%%%%%%%%%%%%%%%%%%
+\thispagestyle{fancy} 
+
+\tableofcontents
+
+\cleardoublepage
+
+
+\cleardoublepage
+\listoftables
+\listofalgorithms
+\listoffigures
+% Descomentar las siguientes líneas si tienes pensado añadir diagramas de flujo.
+%\cleardoublepage
+%\phantomsection
+%\addcontentsline{toc}{chapter}{Índice de diagramas de flujo}
+%\listofdiagrams
+
+\cleardoublepage
+\phantomsection
+%\addcontentsline{toc}{chapter}{Lista de Acrónimos}
+
+%\include{lista_acronimos}
+
+%---------------------%
+%	CUERPO DE TEXTO   %
+%---------------------%
+
+\newpage
+
+\pagenumbering{arabic}
+\pagestyle{cuerpo}
+\thispagestyle{cuerpo}
+
+\section{Introducción}
+
+Esta práctica trata la obtención, el preprocesado y la exploración visual de datos sobre cinco conjuntos de la \emph{UCI Machine Learning Repository}, usando \texttt{pandas}  y \texttt{scikit-learn}. En el apartado 1.1 se mide el error de clasificación de un árbol de decisión y un vecino más cercano tras aplicar distintas transformaciones (\texttt{practica\_1\_1.py}); en el 1.2 se estudia la información obtenida de distintos gráficos (\texttt{practica\_1\_2.py}, con \texttt{matplotlib} y \texttt{seaborn}).
+
+\section{Datos (Apartado 1.1)}
+\subsection{Conjuntos de datos seleccionados}
+
+Se obtuvieron cinco ficheros de UCI MLR: \emph{iris}, \emph{wine}, \emph{wdbc} (breast cancer Wisconsin diagnostic), \emph{pima} (diabetes) y \emph{hepatitis}. La Tabla~\ref{tab:datasets} resume sus características; la etiqueta de clase se codifica como entero ($0/1$ en los binarios, $0,1,2$ en iris y $1,2,3$ en wine).
+
+\begin{table}[htbp]
+\centering
+\caption{Conjuntos de datos seleccionados (ejercicio 1).}
+\label{tab:datasets}
+\begin{tabular}{lrrrrr}
+\toprule
+Dataset & Instancias & Atributos & Clases & Valores perdidos \\
+\midrule
+iris      & 150 &  4 & 3 &   0 \\
+wine      & 178 & 13 & 3 &   0 \\
+wdbc      & 569 & 30 & 2 &   0 \\
+pima      & 768 &  8 & 2 &   0 \\
+hepatitis & 155 & 19 & 2 & 167 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Metodología: clasificadores y medida de error}
+
+Se emplean \texttt{DecisionTreeClassifier(random\_state=42)} y 
+
+\texttt{KNeighborsClassifier(n\_neighbors=5)}, de naturaleza distinta: el árbol particiona por umbrales de cada variable y el vecino depende de distancias euclídeas. El rendimiento se mide con el error de clasificación $1-\text{exactitud}$, estimado por validación cruzada estratificada de 5 particiones (semilla 42).
+\subsection{Resultados sobre los datos originales}
+
+\begin{table}[htbp]
+\centering
+\caption{Error de clasificación sobre los datos originales, media $\pm$ desviación típica (ejercicio 2).}
+\label{tab:originales}
+\begin{tabular}{lcc}
+\toprule
+Dataset & Árbol & Vecino más cercano \\
+\midrule
+iris      & $0{,}0467 \pm 0{,}0340$ & $0{,}0333 \pm 0{,}0298$ \\
+wine      & $0{,}1068 \pm 0{,}0380$ & $0{,}3198 \pm 0{,}0427$ \\
+wdbc      & $0{,}0896 \pm 0{,}0279$ & $0{,}0650 \pm 0{,}0196$ \\
+pima      & $0{,}2996 \pm 0{,}0409$ & $0{,}3021 \pm 0{,}0335$ \\
+hepatitis & $0{,}2516 \pm 0{,}1068$ & $0{,}2516 \pm 0{,}0626$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El vecino sufre en \emph{wine} ($0{,}3198$) porque atributos de gran magnitud como \texttt{proline} dominan la distancia euclídea, mientras que el árbol, que usa umbrales por variable, no se ve afectado. Los peores resultados globales aparecen en \emph{pima} y \emph{hepatitis}, con clases más solapadas.
+
+\subsection{Normalización y estandarización}
+
+Se reescala cada atributo al intervalo $[0,1]$ (\texttt{MinMaxScaler}) y se estandariza a media $0$ y desviación $1$ (\texttt{StandardScaler}).
+
+\begin{table}[htbp]
+\centering
+\caption{Efecto de la normalización y la estandarización sobre el error (ejercicio 3).}
+\label{tab:escalado}
+\begin{tabular}{llcc}
+\toprule
+Dataset & Transformación & Árbol & Vecino \\
+\midrule
+\multirow{3}{*}{iris}
+ & original       & 0{,}0467 & 0{,}0333 \\
+ & MinMax $[0,1]$ & 0{,}0467 & 0{,}0400 \\
+ & Estándar $(z)$ & 0{,}0467 & 0{,}0267 \\ \cmidrule(lr){1-4}
+\multirow{3}{*}{wine}
+ & original       & 0{,}1068 & 0{,}3198 \\
+ & MinMax $[0,1]$ & 0{,}1011 & 0{,}0392 \\
+ & Estándar $(z)$ & 0{,}1011 & 0{,}0283 \\ \cmidrule(lr){1-4}
+\multirow{3}{*}{wdbc}
+ & original       & 0{,}0896 & 0{,}0650 \\
+ & MinMax $[0,1]$ & 0{,}0896 & 0{,}0369 \\
+ & Estándar $(z)$ & 0{,}0896 & 0{,}0369 \\ \cmidrule(lr){1-4}
+\multirow{3}{*}{pima}
+ & original       & 0{,}2996 & 0{,}3021 \\
+ & MinMax $[0,1]$ & 0{,}2996 & 0{,}2800 \\
+ & Estándar $(z)$ & 0{,}2996 & 0{,}2722 \\ \cmidrule(lr){1-4}
+\multirow{3}{*}{hepatitis}
+ & original       & 0{,}2516 & 0{,}2516 \\
+ & MinMax $[0,1]$ & 0{,}2452 & 0{,}1677 \\
+ & Estándar $(z)$ & 0{,}2452 & 0{,}1677 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El árbol es invariante al reescalado lineal, por lo que su error apenas cambia. En el vecino, igualar la escala reduce mucho el error, sobre todo en \emph{wine} ($0{,}3198 \to 0{,}0283$) y \emph{wdbc} ($0{,}0650 \to 0{,}0369$); normalizar y estandarizar son casi equivalentes para la distancia euclídea.
+
+\subsection{Análisis en componentes principales}
+
+Se aplica PCA sobre los datos estandarizados, variando el número de componentes retenidas y probando además los umbrales del $90$\,\% y $95$\,\% de varianza explicada.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Error del árbol / del vecino según el número de componentes de PCA (ejercicio 4).}
+\label{tab:pca}
+\begin{tabular}{lcccccccc}
+\toprule
+Dataset & 1 & 2 & 3 & 5 & 10 & todas & 90\,\% var & 95\,\% var \\
+\midrule
+iris      & 0{,}08/0{,}07 & 0{,}08/0{,}08 & 0{,}04/0{,}02 & -- & -- & 0{,}04/0{,}02 & 0{,}08/0{,}08 & 0{,}08/0{,}08 \\
+wine      & 0{,}19/0{,}14 & 0{,}03/0{,}03 & 0{,}05/0{,}02 & 0{,}03/0{,}02 & 0{,}05/0{,}03 & 0{,}05/0{,}02 & 0{,}05/0{,}04 & 0{,}05/0{,}03 \\
+wdbc      & 0{,}12/0{,}09 & 0{,}08/0{,}06 & 0{,}06/0{,}06 & 0{,}07/0{,}04 & 0{,}07/0{,}03 & 0{,}07/0{,}03 & 0{,}07/0{,}04 & 0{,}07/0{,}03 \\
+pima      & 0{,}41/0{,}34 & 0{,}37/0{,}31 & 0{,}32/0{,}30 & 0{,}34/0{,}29 & -- & 0{,}33/0{,}27 & 0{,}34/0{,}27 & 0{,}33/0{,}26 \\
+hepatitis & 0{,}24/0{,}17 & 0{,}21/0{,}16 & 0{,}20/0{,}16 & 0{,}20/0{,}13 & 0{,}17/0{,}14 & 0{,}23/0{,}16 & 0{,}19/0{,}14 & 0{,}23/0{,}17 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Retener pocas componentes elimina información discriminativa y aumenta el error (p.\ ej.\ 1 componente en \emph{wine} o \emph{pima}); un número intermedio reduce ruido y dimensionalidad y puede mejorar ambos clasificadores (\emph{wine} con 2, \emph{hepatitis} con 5--8). El vecino mantiene prácticamente el mismo error que sin PCA, mientras que el árbol cambia porque sus cortes ya no coinciden con los atributos originales.
+
+\subsection{Muestreo aleatorio y estratificado}
+
+Se toma el $10$\,\% de las instancias sin reemplazamiento para entrenamiento y el $90$\,\% restante para test, en 30 repeticiones, comparando muestreo aleatorio simple y estratificado.
+
+\begin{table}[htbp]
+\centering
+\caption{Error medio $\pm$ desviación típica con el $10$\,\% de entrenamiento (ejercicio 5).}
+\label{tab:muestreo}
+\begin{tabular}{llcc}
+\toprule
+Dataset & Muestreo & Árbol & Vecino \\
+\midrule
+\multirow{2}{*}{iris}
+ & aleatorio     & $0{,}1393 \pm 0{,}0868$ & $0{,}1800 \pm 0{,}1447$ \\
+ & estratificado & $0{,}1279 \pm 0{,}0656$ & $0{,}0891 \pm 0{,}0253$ \\ \cmidrule(lr){1-4}
+\multirow{2}{*}{wine}
+ & aleatorio     & $0{,}2333 \pm 0{,}0741$ & $0{,}3412 \pm 0{,}0725$ \\
+ & estratificado & $0{,}2133 \pm 0{,}0717$ & $0{,}3097 \pm 0{,}0224$ \\ \cmidrule(lr){1-4}
+\multirow{2}{*}{wdbc}
+ & aleatorio     & $0{,}1006 \pm 0{,}0261$ & $0{,}0962 \pm 0{,}0203$ \\
+ & estratificado & $0{,}1058 \pm 0{,}0261$ & $0{,}0943 \pm 0{,}0146$ \\ \cmidrule(lr){1-4}
+\multirow{2}{*}{pima}
+ & aleatorio     & $0{,}3329 \pm 0{,}0280$ & $0{,}3069 \pm 0{,}0214$ \\
+ & estratificado & $0{,}3220 \pm 0{,}0323$ & $0{,}3043 \pm 0{,}0230$ \\ \cmidrule(lr){1-4}
+\multirow{2}{*}{hepatitis}
+ & aleatorio     & $0{,}2619 \pm 0{,}0796$ & $0{,}2400 \pm 0{,}0481$ \\
+ & estratificado & $0{,}2369 \pm 0{,}0610$ & $0{,}2188 \pm 0{,}0194$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Entrenar con solo el $10$\,\% eleva el error y, sobre todo, su variabilidad. La estratificación conserva las proporciones de clase y estabiliza el vecino (en \emph{iris}, de $0{,}1800 \pm 0{,}1447$ a $0{,}0891 \pm 0{,}0253$), evitando muestras sin representación de la clase minoritaria.
+
+\subsection{Imputación de valores perdidos}
+
+Sobre \emph{hepatitis} (167 valores perdidos, $5{,}7$\,\% de las celdas) se comparan la imputación por la media (\texttt{SimpleImputer}) y por los 5 vecinos ponderados por distancia (\texttt{KNNImputer}, tras estandarizar), frente a descartar las filas incompletas.
+
+\begin{table}[htbp]
+\centering
+\caption{Imputación de valores perdidos en \emph{hepatitis}, media $\pm$ desviación típica (ejercicio 6).}
+\label{tab:imputacion}
+\begin{tabular}{lccc}
+\toprule
+Imputación & Instancias & Árbol & Vecino \\
+\midrule
+Solo completos          &  80 & $0{,}1500 \pm 0{,}1225$ & $0{,}1750 \pm 0{,}0468$ \\
+Media                   & 155 & $0{,}2516 \pm 0{,}1068$ & $0{,}2516 \pm 0{,}0626$ \\
+KNN ($k=5$, distancia)  & 155 & $0{,}2323 \pm 0{,}0555$ & $0{,}1548 \pm 0{,}0316$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Eliminar filas deja solo 80 instancias y una estimación muy variable ($\sigma = 0{,}1225$ en el árbol) y posiblemente sesgada. De los dos métodos de imputación, \texttt{KNNImputer} conserva las 155 instancias y da el mejor resultado, especialmente para el vecino ($0{,}1548$ frente a $0{,}2516$ con la media), al estimar cada valor a partir de perfiles similares.
+
+\subsection{Selección de características (opcional)}
+
+Sobre \emph{wdbc} (30 atributos) se comparan \texttt{SelectKBest} (con $F$-test) y \texttt{RFE} (con regresión logística) para distintos números $k$ de atributos.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Error del árbol / del vecino según el método y el número de atributos seleccionados en \emph{wdbc} (ejercicio 7).}
+\label{tab:seleccion}
+\begin{tabular}{lccccc}
+\toprule
+Método & $k=3$ & $k=5$ & $k=10$ & $k=20$ & $k=30$ \\
+\midrule
+SelectKBest ($F$) & 0{,}0861/0{,}1124 & 0{,}0984/0{,}0755 & 0{,}0896/0{,}0703 & 0{,}0896/0{,}0650 & 0{,}0896/0{,}0650 \\
+RFE (Reg.\ log.)  & 0{,}0808/0{,}0580 & 0{,}0773/0{,}0457 & 0{,}0791/0{,}0369 & 0{,}0808/0{,}0334 & 0{,}0896/0{,}0369 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Ambos métodos eliminan atributos redundantes. RFE da mejores resultados porque considera las relaciones entre variables: con $k=20$ reduce el error del vecino de $0{,}0650$ a $0{,}0334$. El árbol apenas varía, ya que ignora por sí mismo los atributos redundantes al elegir cortes.
+
+\subsection{Discretización}
+
+Se aplica \texttt{KBinsDiscretizer} (4 bins uniformes, 4 y 8 bins cuantiles, codificación ordinal) sobre \emph{iris}, \emph{wine} y \emph{pima}.
+
+\begin{table}[htbp]
+\centering
+\caption{Efecto de la discretización sobre el error (ejercicio 8).}
+\label{tab:discretizacion}
+\begin{tabular}{llcc}
+\toprule
+Dataset & Discretización & Árbol & Vecino \\
+\midrule
+\multirow{4}{*}{iris}
+ & sin discretizar  & 0{,}0467 & 0{,}0333 \\
+ & 4 uniformes      & 0{,}0600 & 0{,}0800 \\
+ & 4 cuantiles      & 0{,}0533 & 0{,}0600 \\
+ & 8 cuantiles      & 0{,}0333 & 0{,}0533 \\ \cmidrule(lr){1-4}
+\multirow{4}{*}{wine}
+ & sin discretizar  & 0{,}1068 & 0{,}3198 \\
+ & 4 uniformes      & 0{,}1016 & 0{,}0340 \\
+ & 4 cuantiles      & 0{,}1127 & 0{,}0505 \\
+ & 8 cuantiles      & 0{,}1070 & 0{,}0392 \\ \cmidrule(lr){1-4}
+\multirow{4}{*}{pima}
+ & sin discretizar  & 0{,}2996 & 0{,}3021 \\
+ & 4 uniformes      & 0{,}3139 & 0{,}3034 \\
+ & 4 cuantiles      & 0{,}3294 & 0{,}2825 \\
+ & 8 cuantiles      & 0{,}3099 & 0{,}2773 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El árbol apenas cambia porque ya particiona en intervalos. En el vecino hay dos efectos opuestos: se pierde detalle dentro de cada bin, pero todos los códigos quedan en una escala común; por eso en \emph{wine} el error baja de $0{,}3198$ a $0{,}0340$--$0{,}0505$, mientras que en \emph{iris} (escalas ya homogéneas) empeora. Los bins cuantiles son más robustos frente a distribuciones irregulares y outliers.
+
+\section{Exploración de datos (Apartado 1.2)}
+\subsection{Conjuntos de datos y transformaciones previas}
+
+Se usan los mismos cinco datasets. Como transformación previa se eliminan las filas con valores perdidos (solo \emph{hepatitis}) y se estandarizan los atributos para poder compararlos en un mismo gráfico; la correlación entre variables no cambia al estandarizar. En las matrices de dispersión se muestran las 6 variables con mayor estadístico $F$ cuando el dataset tiene más atributos.
+
+\begin{table}[htbp]
+\centering
+\caption{Transformación previa de los datos (ejercicio 1).}
+\begin{tabular}{lrrr}
+\toprule
+Dataset & Totales & Eliminadas por NaN & Usadas \\
+\midrule
+iris      & 150 &  0 & 150 \\
+wine      & 178 &  0 & 178 \\
+wdbc      & 569 &  0 & 569 \\
+pima      & 768 &  0 & 768 \\
+hepatitis & 155 & 75 &  80 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La correlación de Pearson empleada es
+\begin{equation}
+\operatorname{corr}(\boldsymbol{x},\boldsymbol{y}) = \frac{s_{xy}}{s_x s_y}, \qquad
+s_{xy} = \frac{1}{n-1}\sum_{k=1}^{n}(x_k-\bar{x})(y_k-\bar{y}), \qquad
+s_x = \sqrt{\frac{1}{n-1}\sum_{k=1}^{n}(x_k-\bar{x})^2}.
+\end{equation}
+
+\subsection{Diagramas de caja (box plots)}
+
+La caja muestra $Q_1$--$Q_3$ con la mediana en el interior, los bigotes llegan a $1{,}5\,\text{IQR}$ y los puntos externos son posibles outliers. Sobre atributos estandarizados se comparan directamente dispersión, simetría y colas de todas las variables.
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[t]{0.46\linewidth}
+\centering\includegraphics[width=\linewidth]{boxplot_iris.png}\caption{\emph{iris}}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.46\linewidth}
+\centering\includegraphics[width=\linewidth]{boxplot_wine.png}\caption{\emph{wine}}
+\end{subfigure}
+\begin{subfigure}[t]{0.46\linewidth}
+\centering\includegraphics[width=\linewidth]{boxplot_pima.png}\caption{\emph{pima}}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.46\linewidth}
+\centering\includegraphics[width=\linewidth]{boxplot_hepatitis.png}\caption{\emph{hepatitis}}
+\end{subfigure}
+\caption{Box plots de los atributos estandarizados (ejercicio 2).}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{boxplot_wdbc.png}
+\caption{Box plots de los 30 atributos estandarizados de \emph{wdbc}.}
+\end{figure}
+
+Se observan colas largas y outliers en \texttt{insulin} y \texttt{skin\_thickness} (\emph{pima}), \texttt{protime} y \texttt{alk\_phosphate} (\emph{hepatitis}) y en las variables \texttt{se\_*} de \emph{wdbc}, frente a la mayor compacidad de \emph{iris}. Al construir el mismo gráfico por clases en \emph{iris} (Figura~\ref{fig:box_clase_iris}) aparece información adicional: \texttt{petal\_length} y \texttt{petal\_width} separan sin solapamiento a \emph{setosa}, mientras que \texttt{sepal\_width} solapa entre las tres especies y aporta poca información discriminativa.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.80\linewidth]{boxplot_por_clase_iris.png}
+\caption{Box plots de \emph{iris} por clase ($0$: setosa, $1$: versicolor, $2$: virginica).}
+\label{fig:box_clase_iris}
+\end{figure}
+
+\subsection{Matriz de diagramas de dispersión}
+
+La diagonal muestra el histograma de cada variable y el resto de celdas la relación entre pares de atributos, coloreada por clase; permite ver forma de las distribuciones, relaciones lineales o no lineales, outliers y separación de clases.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.62\linewidth]{scatter_matrix_iris.png}
+\caption{Matriz de dispersión de \emph{iris} coloreada por clase (ejercicio 3).}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.62\linewidth]{scatter_matrix_wine.png}
+\caption{Matriz de dispersión de \emph{wine} (6 variables más informativas).}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.62\linewidth]{scatter_matrix_wdbc.png}
+\caption{Matriz de dispersión de \emph{wdbc} (6 variables más informativas).}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.62\linewidth]{scatter_matrix_pima.png}
+\caption{Matriz de dispersión de \emph{pima} (6 variables más informativas).}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.62\linewidth]{scatter_matrix_hepatitis.png}
+\caption{Matriz de dispersión de \emph{hepatitis} (6 variables más informativas).}
+\end{figure}
+
+En \emph{iris}, \texttt{petal\_length} frente a \texttt{petal\_width} separa casi perfectamente a \emph{setosa}; en \emph{wdbc} las medidas de tamaño muestran agrupación benigno/maligno con solapamiento; en \emph{pima} las nubes de ambas clases se mezclan, coherente con su mayor error de clasificación.
+
+\subsection{Correlación entre variables}
+
+El mapa de calor de la matriz de correlación entre variables (simétrica, con $1$ en la diagonal) permite detectar colinealidad: rojo indica correlación positiva fuerte, azul negativa y blanco ausencia de relación lineal.
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[t]{0.46\linewidth}
+\centering\includegraphics[width=\linewidth]{corr_variables_iris.png}\caption{\emph{iris}}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.46\linewidth}
+\centering\includegraphics[width=\linewidth]{corr_variables_wine.png}\caption{\emph{wine}}
+\end{subfigure}
+\begin{subfigure}[t]{0.46\linewidth}
+\centering\includegraphics[width=\linewidth]{corr_variables_pima.png}\caption{\emph{pima}}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.46\linewidth}
+\centering\includegraphics[width=\linewidth]{corr_variables_hepatitis.png}\caption{\emph{hepatitis}}
+\end{subfigure}
+\caption{Correlación entre variables (ejercicio 4).}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\linewidth]{corr_variables_wdbc.png}
+\caption{Correlación entre las 30 variables de \emph{wdbc}.}
+\end{figure}
+
+En \emph{wdbc} las medidas de tamaño (\texttt{radius}, \texttt{perimeter}, \texttt{area}) presentan $r \approx 0{,}99$, es decir, información duplicada que justifica reducir la dimensionalidad. En \emph{wine} destacan \texttt{total\_phenols}--\texttt{flavanoids} ($r \approx 0{,}86$) y \texttt{flavanoids}--\texttt{nonflavanoid\_phenols} ($r \approx -0{,}54$); en \emph{pima} las correlaciones son débiles, siendo \texttt{glucose} la más ligada a la clase ($r \approx 0{,}47$).
+
+\subsection{Correlación entre instancias}
+
+La correlación sobre la matriz traspuesta tiene como filas y columnas a las instancias: cada celda mide la similitud de los perfiles estandarizados de dos ejemplos. Se ordenan por clase y se muestran las primeras 60 para hacer legible el mapa.
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[t]{0.46\linewidth}
+\centering\includegraphics[width=\linewidth]{corr_instancias_iris.png}\caption{\emph{iris}}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.46\linewidth}
+\centering\includegraphics[width=\linewidth]{corr_instancias_wine.png}\caption{\emph{wine}}
+\end{subfigure}
+\begin{subfigure}[t]{0.46\linewidth}
+\centering\includegraphics[width=\linewidth]{corr_instancias_pima.png}\caption{\emph{pima}}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.46\linewidth}
+\centering\includegraphics[width=\linewidth]{corr_instancias_hepatitis.png}\caption{\emph{hepatitis}}
+\end{subfigure}
+\caption{Correlación entre instancias (primeras 60 ordenadas por clase, ejercicio 5).}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\linewidth]{corr_instancias_wdbc.png}
+\caption{Correlación entre instancias de \emph{wdbc} (primeras 60 ordenadas por clase).}
+\end{figure}
+
+Los bloques claros agrupan perfiles similares: al ordenar por clase se aprecian bloques coherentes en \emph{iris}, \emph{wine} y \emph{wdbc}, pero no en \emph{pima} ni \emph{hepatitis}, en concordancia con sus errores de clasificación. Los puntos rojos aislados señalan casi duplicados y las franjas azules, casos atípicos.
+
+\subsection{Mapas de calor separados por clases (opcional)}
+
+Repitiendo los dos mapas anteriores dentro de cada clase se observan estructuras locales que la matriz global oculta.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\linewidth]{corr_variables_por_clase_iris.png}\\[3pt]
+\includegraphics[width=0.78\linewidth]{corr_variables_por_clase_pima.png}\\[3pt]
+\includegraphics[width=0.94\linewidth]{corr_variables_por_clase_wine.png}
+\caption{Correlación entre variables por clase en \emph{iris}, \emph{pima} y \emph{wine} (ejercicio 6).}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\linewidth]{corr_instancias_por_clase_iris.png}\\[3pt]
+\includegraphics[width=0.94\linewidth]{corr_instancias_por_clase_wine.png}
+\caption{Correlación entre instancias por clase en \emph{iris} y \emph{wine} (primeras 40 de cada clase).}
+\end{figure}
+
+Por ejemplo, la correlación entre \texttt{petal\_length} y \texttt{petal\_width} en \emph{iris} es $r \approx 0{,}79$ en \emph{versicolor}, pero solo $\approx 0{,}31$ en \emph{setosa} y $\approx 0{,}32$ en \emph{virginica}: una correlación global puede ocultar estructuras distintas según la clase. En los mapas de instancias los bloques intra-clase confirman la mayor similitud de los ejemplos de una misma categoría.
+
+\subsection{Coordenadas paralelas (opcional)}
+
+Cada línea representa una instancia a través de los atributos normalizados a $[0,1]$, coloreada por clase; las líneas paralelas indican correlación positiva entre ejes contiguos y los cruces, correlación negativa. Se compara el orden original de las variables con un orden que agrupa las más correlacionadas.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\linewidth]{paralelas_iris_original.png}\\[4pt]
+\includegraphics[width=0.94\linewidth]{paralelas_iris_reordenado.png}
+\caption{Coordenadas paralelas de \emph{iris}: orden original (arriba) y reordenado (abajo, ejercicio 7).}
+\end{figure}
+
+Reordenar los ejes sí ayuda a la comprensión: la correlación media entre ejes adyacentes sube de $0{,}498$ a $0{,}630$ en \emph{iris} (y de $0{,}349$ a $0{,}471$ en \emph{wine}), se reducen los cruces y se forman cintas más legibles; en \emph{iris}, situar \texttt{petal\_length} junto a \texttt{petal\_width} hace evidente la separación de \emph{setosa}.
+
+\section{Conclusiones}
+
+\begin{itemize}
+\item El escalado apenas afecta al árbol, pero reduce mucho el error del vecino más cercano (en \emph{wine}, de $0{,}3198$ a $0{,}0283$).
+\item El PCA y la selección de características eliminan atributos redundantes y mejoran al vecino si se retiene un número adecuado de componentes o variables; con demasiadas pocas se pierde información discriminativa.
+\item Con solo un $10$\,\% de entrenamiento el error y su variabilidad crecen; el muestreo estratificado mantiene las proporciones de clase y estabiliza los resultados.
+\item En \emph{hepatitis}, imputar con \texttt{KNNImputer} conserva las 155 instancias y supera a la imputación por la media, mientras que eliminar filas deja una muestra reducida y muy variable.
+\item La discretización iguala la escala de los códigos y mejora al vecino en \emph{wine}, aunque pierde detalle en datasets ya homogéneos como \emph{iris}.
+\item Los gráficos explican los resultados numéricos: muestran outliers y colas, elevada redundancia en \emph{wdbc} ($r \approx 0{,}99$), solapamiento de clases en \emph{pima} y estructuras locales que las vistas globales no revelan.
+\end{itemize}
+
+\newpage
+
+\end{document}

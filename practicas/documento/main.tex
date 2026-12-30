@@ -1,0 +1,489 @@
+\documentclass[a4paper, 12pt,oneside]{article}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage[utf8]{inputenc}
+
+\usepackage{booktabs}
+\usepackage{tikz}
+
+\usepackage[spanish,linesnumbered,ruled,vlined]{algorithm2e}
+\SetKwFor{For}{Para}{hacer}{fin}
+\SetKwFor{ForEach}{Para cada}{hacer}{fin}
+\SetKwRepeat{Repeat}{Repetir}{hasta}
+\SetKwIF{If}{ElseIf}{Else}{Si}{entonces}{si no, si}{si no}{fin}
+\SetKw{KwTo}{hasta}
+\SetKw{Return}{Devolver}
+\SetKwInput{KwIn}{Entrada}
+\SetKwInput{KwOut}{Salida}
+
+
+\SetAlFnt{\small}                 % letra más pequeña dentro del algoritmo
+\SetInd{0.3em}{0.8em}             % sangría más estrecha
+\SetAlgoInsideSkip{}              % quita el espacio interno arriba/abajo
+\setlength{\algomargin}{1em}
+\setlength{\interspacetitleruled}{0pt}
+
+
+\usepackage[left = 35mm, right = 25mm, top = 25mm, height = 206mm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+
+\usepackage[skip=12pt,font=small]{caption}  %Tamaño de la leyenda
+\usepackage{subcaption}
+\usepackage{amsmath}
+\usepackage{afterpage}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[usenames,dvipsnames,svgnames,table]{xcolor}
+\usepackage{float}
+\usepackage{eurosym}
+\usepackage{enumitem}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{url}
+\usepackage{appendix}
+\usepackage[hidelinks]{hyperref}%para el hiperlink de las seccioness
+
+
+
+
+% FONTs
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}           % Needed for new symbols like € ?
+
+\usepackage[scaled]{berasans} % Font for the cover similar to Vera 33
+%\renewcommand*\familydefault{\sfdefault}  %% To use as the base font of the document is to be sans serif
+
+\usepackage{datetime}
+%\newdateformat{monthyeardate}{\monthname, \THEYEAR}
+\newcommand\Monthname[1][EMPTY]{
+  \ifnum1=#1Enero\else
+  \ifnum2=#1Febrero\else
+  \ifnum3=#1Marzo\else
+  \ifnum4=#1Abril\else
+  \ifnum5=#1Mayo\else
+  \ifnum6=#1Junio\else
+  \ifnum7=#1Julio\else
+  \ifnum8=#1Agosto\else
+  \ifnum9=#1Septiembre\else
+  \ifnum10=#1Octubre\else
+  \ifnum11=#1Noviembre\else
+  \ifnum12=#1Diciembre\else
+  \fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi
+}
+\newdateformat{monthyeardate}{%
+  \Monthname[\THEMONTH], \THEYEAR}
+%\newdateformat{monthyeardate}{\Monthname[\THEMONTH], \THEYEAR}
+
+% Entorno para código
+\newenvironment{code}{\captionsetup{type=listing}}{}    
+  
+ 
+
+\newfloat{diagrama}{htbp}{loc}
+\floatname{diagrama}{Diagrama}
+\newcommand{\listofdiagrams}{\listof{diagrama}{Índice de Diagramas de Flujo}}
+
+
+\graphicspath{ {Imagenes/}{../p3/figuras/} }
+
+% Escritura literal de ítems y reglas (con guiones bajos y '&')
+\newcommand{\itm}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{1.5em}
+
+
+\input{Configuracion/confg_colores}
+
+%----------------------------------------------------------------------------------------
+%	ENCABEZADOS Y PIE DE PAGINA
+%----------------------------------------------------------------------------------------
+
+\pagestyle{fancy}
+	\fancypagestyle{cuerpo}{
+      \fancyfoot{}
+      \fancyfoot[L]{\Autor} %Autor
+      \fancyfoot[C]{}
+      \fancyfoot[R]{- \thepage \ -}
+      \fancyhead{}
+      \fancyhead[L]{\leftmark} %Nombre del documento
+      \fancyhead[R]{\includegraphics[height=1.8cm]{logo_uco}} %Logo Universidad
+      \renewcommand{\headrulewidth}{0.4pt}
+      \renewcommand{\footrulewidth}{0.4pt}
+      \setlength{\headheight}{65pt}
+    }
+    \fancypagestyle{índice}{
+      \fancyfoot{}
+      \fancyfoot[L]{\Autor} %Autor
+      \fancyfoot[R]{- \thepage \ -} %Asignatura
+      \fancyhead{}
+      \fancyhead[L]{\Titulo} %Nombre del documento
+      \fancyhead[R]{\includegraphics[height=1.8cm]{logo_uco}} %Logo
+      \renewcommand{\headrulewidth}{0.4pt}
+      \renewcommand{\footrulewidth}{0.4pt}
+      \setlength{\headheight}{65pt}
+      }
+      
+    \fancypagestyle{plain}{% % <-- this is new
+     \fancyfoot{}
+      \fancyfoot[L]{\Autor} %Autor
+      \fancyfoot[C]{} %ecc
+      \fancyfoot[R]{- \thepage \ -}
+      \fancyhead{}
+      \fancyhead[L]{\leftmark} %Nombre del documento
+      \fancyhead[R]{\includegraphics[height=1.8cm]{logo_uco}} %Logo Universidad
+      \renewcommand{\headrulewidth}{0.4pt}
+      \renewcommand{\footrulewidth}{0.4pt}
+      \setlength{\headheight}{65pt}
+    }
+  
+\setcounter{secnumdepth}{4}
+\pagestyle{empty}
+
+
+%%%%%%%%%
+% ANEXO %
+%%%%%%%%%
+
+% Para que ponga ANEXO en vez de APENDICE
+ \addto\captionsspanish{\renewcommand{\appendixname}{Anexo}} %para que ponga anexo y no apéndice.
+
+\raggedbottom  % Quita huecos grandes en blanco
+\begin{document}
+
+%%%%%%%%%%%
+% PORTADA %
+%%%%%%%%%%%
+\input{Portada/cover}
+\cleardoublepage
+
+
+%%%%%%%%%%%%%%%
+% DEDICATORIA %
+%%%%%%%%%%%%%%%
+\pagenumbering{Roman} % para comenzar la numeracion de paginas en numeros romanos
+\pagestyle{índice}
+\thispagestyle{índice}
+
+
+%%%%%%%%%%%%%%%%%%%%%%
+% RESUMEN Y ABSTRACT %
+%%%%%%%%%%%%%%%%%%%%%%
+%\input{0_resumen_y_abstract}
+
+%%%%%%%%%%%%%%%%%%
+% índice GENERAL %
+%%%%%%%%%%%%%%%%%%
+\thispagestyle{fancy} 
+
+\tableofcontents
+
+\cleardoublepage
+
+
+\cleardoublepage
+\listoftables
+\listofalgorithms
+\listoffigures
+% Descomentar las siguientes líneas si tienes pensado añadir diagramas de flujo.
+%\cleardoublepage
+%\phantomsection
+%\addcontentsline{toc}{chapter}{Índice de diagramas de flujo}
+%\listofdiagrams
+
+\cleardoublepage
+\phantomsection
+%\addcontentsline{toc}{chapter}{Lista de Acrónimos}
+
+%\include{lista_acronimos}
+
+%---------------------%
+%	CUERPO DE TEXTO   %
+%---------------------%
+
+\newpage
+
+
+\pagestyle{cuerpo}
+\thispagestyle{cuerpo}
+
+\pagenumbering{arabic}\nocite{*}
+
+Esta memoria resume los cinco ejercicios propuestos en la Práctica 3 \cite{enunciado3}, cuyo objetivo es obtener e interpretar reglas de asociación a partir de listas de transacciones. Se emplea el algoritmo \emph{Apriori} \cite{agrawal1993,agrawal1994}, que explota la propiedad anti-monótona del soporte para encontrar itemsets frecuentes y derivar después implicaciones $A \Rightarrow B$, donde $A$ (antecedente) y $B$ (consecuente) son conjuntos disjuntos de \emph{ítems}. Aunque el enunciado propone usar \texttt{scikit-learn}, este módulo no incorpora ningún algoritmo de reglas de asociación, por lo que se ha utilizado \texttt{apyori} \cite{apyori} para generar las reglas y \texttt{mlxtend} \cite{mlxtend} para el barrido de umbrales del apartado opcional, junto con \texttt{pandas} y \texttt{matplotlib}. Todo el código está en \texttt{p3/Assoc.py} y \texttt{p3/practica\_3.py}, los conjuntos de datos en \texttt{p3/datasets/} y las figuras en \texttt{p3/figuras/}.
+
+Para una transacción $A \Rightarrow B$ sobre un total de $N$ transacciones se utilizan tres medidas:
+\begin{align}
+\mathrm{soporte}(A \Rightarrow B) &= P(A \cap B) = \frac{\#(A \cap B)}{N}, \notag\\
+\mathrm{confianza}(A \Rightarrow B) &= P(B \mid A) = \frac{P(A \cap B)}{P(A)}, \notag\\
+\mathrm{lift}(A \Rightarrow B) &= \frac{P(B \mid A)}{P(B)}.
+\label{eq:medidas}
+\end{align}
+El soporte mide la frecuencia con la que aparecen juntos antecedente y consecuente; la confianza, la fiabilidad de la implicación; y el lift, el incremento de la probabilidad del consecuente respecto a su frecuencia base (independencia si $\mathrm{lift}=1$, asociación positiva si $>1$ y negativa si $<1$). Se descartan las reglas de \texttt{apyori} con antecedente vacío, pues no son implicaciones entre ítems.
+
+\section{Reglas sobre store\_data.csv e importancia}
+
+\subsection{Ejecución de \texttt{Assoc.py}}
+
+El fichero \texttt{store\_data.csv} contiene $7501$ cestas de la compra con un número variable de productos ($29\,363$ ítems en total, una media de $3{,}91$ productos por cesta). Cada fila se convierte en una lista de ítems eliminando los valores vacíos y se ejecuta \texttt{apriori} con los parámetros de \texttt{Assoc.py}: soporte mínimo $0{,}005$, confianza mínima $0{,}25$ y lift mínimo $3$. Un soporte de $0{,}005$ equivale a unas $38$ cestas, es decir, productos que coinciden con una frecuencia mínima apreciable; filtrar por $\mathrm{lift}\geq3$ fuerza a que todas las reglas devueltas supongan una asociación claramente superior al azar. Se obtienen $14$ reglas con antecedente no vacío, recogidas en la Tabla~\ref{tab:store} y representadas en la Figura~\ref{fig:store}.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption[Reglas sobre \texttt{store\_data.csv} ordenadas por lift]{Reglas sobre \texttt{store\_data.csv} ($\mathrm{min\_support}=0{,}005$, $\mathrm{min\_confidence}=0{,}25$, $\mathrm{min\_lift}=3$), ordenadas por lift.}
+\label{tab:store}
+\begin{tabularx}{\linewidth}{Xrrr}
+\toprule
+Regla & Soporte & Conf. & Lift \\
+\midrule
+\itm{pasta} $\Rightarrow$ \itm{escalope} & 0{,}0059 & 0{,}3729 & 4{,}7008 \\
+\itm{pasta} $\Rightarrow$ \itm{shrimp} & 0{,}0051 & 0{,}3220 & 4{,}5067 \\
+\itm{whole wheat pasta} $\Rightarrow$ \itm{olive oil} & 0{,}0080 & 0{,}2715 & 4{,}1224 \\
+\itm{herb & pepper, spaghetti} $\Rightarrow$ \itm{ground beef} & 0{,}0064 & 0{,}3934 & 4{,}0044 \\
+\itm{herb & pepper, mineral water} $\Rightarrow$ \itm{ground beef} & 0{,}0067 & 0{,}3906 & 3{,}9757 \\
+\itm{tomato sauce} $\Rightarrow$ \itm{ground beef} & 0{,}0053 & 0{,}3774 & 3{,}8407 \\
+\itm{mushroom cream sauce} $\Rightarrow$ \itm{escalope} & 0{,}0057 & 0{,}3007 & 3{,}7908 \\
+\itm{spaghetti, tomatoes} $\Rightarrow$ \itm{frozen vegetables} & 0{,}0067 & 0{,}3185 & 3{,}3411 \\
+\itm{herb & pepper} $\Rightarrow$ \itm{ground beef} & 0{,}0160 & 0{,}3235 & 3{,}2920 \\
+\itm{grated cheese, spaghetti} $\Rightarrow$ \itm{ground beef} & 0{,}0053 & 0{,}3226 & 3{,}2831 \\
+\itm{mineral water, shrimp} $\Rightarrow$ \itm{frozen vegetables} & 0{,}0072 & 0{,}3051 & 3{,}2006 \\
+\itm{frozen vegetables, spaghetti} $\Rightarrow$ \itm{ground beef} & 0{,}0087 & 0{,}3110 & 3{,}1653 \\
+\itm{chocolate, shrimp} $\Rightarrow$ \itm{frozen vegetables} & 0{,}0053 & 0{,}2963 & 3{,}1084 \\
+\itm{ground beef, shrimp} $\Rightarrow$ \itm{spaghetti} & 0{,}0060 & 0{,}5233 & 3{,}0053 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{store_reglas.png}
+\caption{Lift de las 14 reglas de \texttt{store\_data.csv}, con soporte y confianza anotados.}
+\label{fig:store}
+\end{figure}
+
+\subsection{Interpretación y selección de reglas importantes}
+
+Las reglas describen patrones de compra de productos de cocina: por un lado, combinaciones de pasta, salsas y carne (\itm{ground beef}, \itm{escalope}, \itm{spaghetti}) y, por otro, acompañamientos como \itm{frozen vegetables} o \itm{olive oil}. Como ilustración de la Ec.~\eqref{eq:medidas}, el producto \itm{escalope} aparece en el $7{,}93\%$ de las cestas, de modo que la regla \itm{pasta} $\Rightarrow$ \itm{escalope} tiene $\mathrm{lift}=0{,}3729/0{,}0793\approx4{,}70$: quien compra pasta incluye escalope casi cinco veces más a menudo de lo esperado si las compras fueran independientes. La confianza no es simétrica: aunque el lift de una regla y su inversa coinciden, la inversa \itm{escalope} $\Rightarrow$ \itm{pasta} tiene confianza $0{,}3729\cdot(0{,}0157/0{,}0793)\approx0{,}074$, por debajo del umbral de $0{,}25$, y por eso no aparece.
+
+Las reglas más \emph{importantes} no son necesariamente las de mayor lift, sino las que combinan una asociación fuerte con una frecuencia y una fiabilidad suficientes para ser accionables:
+\begin{itemize}
+\item \itm{herb & pepper} $\Rightarrow$ \itm{ground beef} es la de mayor soporte ($0{,}0160$, unas $120$ cestas), con confianza $0{,}3235$ y lift $3{,}2920$: es el patrón más repetido y fiable estadísticamente.
+\item \itm{ground beef, shrimp} $\Rightarrow$ \itm{spaghetti} alcanza la mayor confianza ($0{,}5233$) con lift $3{,}0053$: más de la mitad de las cestas con carne picada y gambas llevan espaguetis, un patrón de comida completa muy utilizable para recomendación cruzada.
+\item \itm{herb & pepper, spaghetti} $\Rightarrow$ \itm{ground beef} (conf. $0{,}3934$, lift $4{,}0044$) y \itm{herb & pepper, mineral water} $\Rightarrow$ \itm{ground beef} (conf. $0{,}3906$, lift $3{,}9757$) muestran que el condimento aparece asociado a la preparación de platos de carne.
+\item \itm{whole wheat pasta} $\Rightarrow$ \itm{olive oil} (soporte $0{,}0080$, lift $4{,}1224$) sugiere un perfil de compra más saludable o mediterráneo, distinto del de la pasta convencional.
+\end{itemize}
+Por el contrario, las reglas con soporte próximo al mínimo ($0{,}0051$--$0{,}0059$, unas $38$--$44$ cestas), como \itm{pasta} $\Rightarrow$ \itm{shrimp} (lift $4{,}5067$), tienen un lift elevado pero descansan sobre muy pocas transacciones y deben validarse antes de considerarlas fiables. En conjunto, el filtro $\mathrm{min\_lift}=3$ ya garantiza asociación positiva fuerte, por lo que el soporte y la confianza son los criterios que permiten distinguir los patrones útiles de las coincidencias raras.
+
+\section{Reglas sobre Titanic y Bank ordenadas por lift}
+
+\subsection{Conjunto Titanic}
+
+El fichero \texttt{titanic.csv} contiene $891$ pasajeros con atributos mixtos. Para poder aplicar Apriori se codifica cada pasajero como un conjunto de $8$ \emph{ítems} de tipo \texttt{atributo=valor}: se conservan \itm{Survived}, \itm{Pclass}, \itm{Sex} y \itm{Embarked} y se discretizan \itm{Age} ($<12$, $12$--$17$, $18$--$34$, $35$--$59$, $\geq60$), \itm{Fare} ($<8$, $8$--$15$, $15$--$32$, $\geq32$, con los extremos \itm{low} y \itm{very_high}), \itm{SibSp} y \itm{Parch} ($0$, $1$, $2+$). Con $\mathrm{min\_support}=0{,}05$ y $\mathrm{min\_confidence}=0{,}5$ se generan $5487$ reglas. La Tabla~\ref{tab:titanic} muestra las diez de mayor lift.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption[Titanic: diez reglas con mayor lift]{Titanic: 10 reglas con mayor lift ($\mathrm{min\_support}=0{,}05$, $\mathrm{min\_confidence}=0{,}5$).}
+\label{tab:titanic}
+\begin{tabularx}{\linewidth}{Xrrr}
+\toprule
+Regla & Soporte & Conf. & Lift \\
+\midrule
+\itm{Pclass=1, Sex=female} $\Rightarrow$ \itm{Fare=very_high, Parch=0, Survived=yes} & 0{,}0640 & 0{,}6064 & 6{,}8391 \\
+\itm{Fare=very_high, Parch=0, Survived=yes} $\Rightarrow$ \itm{Pclass=1, Sex=female} & 0{,}0640 & 0{,}7215 & 6{,}8391 \\
+\itm{Fare=very_high, Parch=0, Sex=female} $\Rightarrow$ \itm{Pclass=1, Survived=yes} & 0{,}0640 & 0{,}9828 & 6{,}4385 \\
+\itm{Fare=very_high, Survived=yes} $\Rightarrow$ \itm{Pclass=1, Sex=female} & 0{,}0943 & 0{,}6667 & 6{,}3191 \\
+\itm{Pclass=1, Sex=female} $\Rightarrow$ \itm{Fare=very_high, Survived=yes} & 0{,}0943 & 0{,}8936 & 6{,}3191 \\
+\itm{Parch=0, Pclass=1, Sex=female} $\Rightarrow$ \itm{Fare=very_high, Survived=yes} & 0{,}0640 & 0{,}8906 & 6{,}2980 \\
+\itm{Fare=very_high, Sex=female} $\Rightarrow$ \itm{Pclass=1, Survived=yes} & 0{,}0943 & 0{,}8077 & 5{,}2916 \\
+\itm{Pclass=1, Survived=yes} $\Rightarrow$ \itm{Fare=very_high, Sex=female} & 0{,}0943 & 0{,}6176 & 5{,}2916 \\
+\itm{Pclass=1, SibSp=1} $\Rightarrow$ \itm{Fare=very_high, Parch=0} & 0{,}0572 & 0{,}7183 & 5{,}2894 \\
+\itm{Pclass=1, SibSp=1} $\Rightarrow$ \itm{Fare=very_high, Survived=yes} & 0{,}0595 & 0{,}7465 & 5{,}2787 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La tasa base de supervivencia es $342/891=0{,}3838$, de modo que cualquier regla con consecuente \itm{Survived=yes} y $\mathrm{lift}>1$ describe un perfil con supervivencia superior a la media. Las seis primeras reglas son reordenaciones de un mismo itemset de cuatro ítems (\itm{Pclass=1}, \itm{Sex=female}, \itm{Fare=very_high}, \itm{Survived=yes}, a veces con \itm{Parch=0}), por lo que su aparente variedad es en gran parte redundancia. La más informativa es \itm{Fare=very_high, Parch=0, Sex=female} $\Rightarrow$ \itm{Pclass=1, Survived=yes}, con confianza $0{,}9828$ y lift $6{,}4385$: casi todas las mujeres sin hijos que pagaron un billete muy caro viajaban en primera clase y sobrevivieron. Se confirma así el patrón histórico de prioridad de mujeres y pasajeros de primera clase. Otra regla relevante, con consecuente opuesto, es \itm{Survived=no} $\Rightarrow$ \itm{Pclass=3, Sex=male} (soporte $0{,}3367$, confianza $0{,}5464$, lift $1{,}4031$): más de la mitad de los fallecidos eran hombres de tercera clase, y cubre un tercio de todos los pasajeros, por lo que tiene mayor utilidad descriptiva que muchas reglas de lift extremo.
+
+La \emph{evaluación objetiva de interés} exige distinguir tres tipos de reglas: (i) las de supervivencia por género y clase, que aportan conocimiento sustantivo y son interpretables; (ii) las reglas estructurales o triviales, como \itm{Embarked=Q, Fare=low, Parch=0} $\Rightarrow$ \itm{Pclass=3} (confianza $1{,}0000$, lift $1{,}8147$), que solo reflejan que los billetes baratos corresponden a tercera clase; y (iii) artefactos de calidad de datos, como \itm{Embarked=Q} $\Rightarrow$ \itm{Age=unknown, Parch=0, Pclass=3} (lift $4{,}6484$), donde el valor \itm{unknown} de edad procede de los pasajeros de tercera clase con edad no registrada, no de una relación sustantiva. Por tanto, un lift alto no garantiza interés: debe contrastarse con el soporte, la novedad y el conocimiento del dominio.
+
+\subsection{Conjunto Bank (\texttt{bank-data-final})}
+
+El fichero \texttt{bank\_datasets.csv} es la versión CSV del ARFF \texttt{bank-data-final}: $600$ clientes descritos por $11$ atributos categóricos (\itm{age}, \itm{sex}, \itm{region}, \itm{income}, \itm{married}, \itm{children}, \itm{car}, \itm{save_act}, \itm{current_act}, \itm{mortgage}, \itm{pep}), que tras la codificación \emph{one-hot} dan $28$ ítems. Con $\mathrm{min\_support}=0{,}10$ y $\mathrm{min\_confidence}=0{,}5$ se obtienen $1934$ reglas; la Tabla~\ref{tab:bank} recoge las diez de mayor lift.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption[Bank: diez reglas con mayor lift]{Bank: 10 reglas con mayor lift ($\mathrm{min\_support}=0{,}10$, $\mathrm{min\_confidence}=0{,}5$).}
+\label{tab:bank}
+\begin{tabularx}{\linewidth}{Xrrr}
+\toprule
+Regla & Soporte & Conf. & Lift \\
+\midrule
+\itm{age=52_max, current_act=YES, save_act=YES} $\Rightarrow$ \itm{income=43759_max} & 0{,}1017 & 0{,}5398 & 4{,}0487 \\
+\itm{income=43759_max} $\Rightarrow$ \itm{age=52_max, current_act=YES, save_act=YES} & 0{,}1017 & 0{,}7625 & 4{,}0487 \\
+\itm{current_act=YES, income=43759_max} $\Rightarrow$ \itm{age=52_max, save_act=YES} & 0{,}1017 & 0{,}9683 & 3{,}8474 \\
+\itm{age=52_max, save_act=YES} $\Rightarrow$ \itm{income=43759_max} & 0{,}1267 & 0{,}5033 & 3{,}7748 \\
+\itm{income=43759_max} $\Rightarrow$ \itm{age=52_max, save_act=YES} & 0{,}1267 & 0{,}9500 & 3{,}7748 \\
+\itm{income=43759_max} $\Rightarrow$ \itm{age=52_max, current_act=YES} & 0{,}1017 & 0{,}7625 & 3{,}1771 \\
+\itm{income=43759_max, save_act=YES} $\Rightarrow$ \itm{age=52_max, current_act=YES} & 0{,}1017 & 0{,}7625 & 3{,}1771 \\
+\itm{current_act=YES, income=43759_max, save_act=YES} $\Rightarrow$ \itm{age=52_max} & 0{,}1017 & 0{,}9683 & 3{,}0416 \\
+\itm{current_act=YES, income=43759_max} $\Rightarrow$ \itm{age=52_max} & 0{,}1017 & 0{,}9683 & 3{,}0416 \\
+\itm{income=43759_max} $\Rightarrow$ \itm{age=52_max} & 0{,}1267 & 0{,}9500 & 2{,}9843 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Todas las reglas del top 10 giran en torno al mismo grupo de clientes: mayor edad (\itm{age=52_max}, $31{,}83\%$ de los clientes), ingresos altos (\itm{income=43759_max}, $13{,}33\%$), cuenta de ahorro y cuenta corriente activas. La asociación entre edad e ingresos altos era esperable desde el dominio, y el resto de ítems son permutaciones del mismo itemset frecuente: la diversidad del ranking es, por tanto, limitada. Desde un punto de vista práctico, \itm{income=43759_max} $\Rightarrow$ \itm{age=52_max, current_act=YES, save_act=YES} (confianza $0{,}7625$, lift $4{,}0487$) permite identificar un segmento con alta probabilidad de contratar varios productos y resulta útil para campañas de \emph{cross-selling}, aunque no descubre una relación inesperada.
+
+Conviene señalar que ninguna de las quince reglas de mayor lift tiene \itm{pep} como consecuente, a pesar de ser el producto objetivo habitual de este conjunto. Las reglas más interesantes que sí lo incluyen aparecen más abajo: \itm{age=0_34, save_act=YES} $\Rightarrow$ \itm{current_act=YES, income=0_24386, pep=NO} (soporte $0{,}1000$, confianza $0{,}5042$, lift $2{,}2918$) indica que los clientes jóvenes con ahorros pero ingresos bajos no contratan el plan de inversión, mientras que \itm{children=1} $\Rightarrow$ \itm{married=YES, pep=YES} (soporte $0{,}1233$, confianza $0{,}5481$, lift $2{,}1356)$ señala un perfil familiar con inversión. En cambio, reglas con confianza máxima como \itm{income=43759_max} $\Rightarrow$ \itm{save_act=YES} ($1{,}0000$) solo alcanzan lift $1{,}4493$ porque \itm{save_act=YES} ya tiene una frecuencia base del $69\%$: aciertan mucho, pero aportan poca información nueva. La Figura~\ref{fig:lift_tb} compara los veinte primeros resultados de ambos conjuntos.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{lift_titanic_bank.png}
+\caption{Diez reglas de mayor lift para Titanic (arriba) y Bank (abajo), con soporte y confianza anotados.}
+\label{fig:lift_tb}
+\end{figure}
+
+\section{Reglas sobre un nuevo conjunto de datos}
+
+Para el tercer ejercicio se eligió \emph{Car Evaluation} de la \emph{UCI Machine Learning Repository} \cite{uci}, disponible en \texttt{p3/datasets/car.data}. Cuenta con $1728$ instancias y siete atributos exclusivamente nominales y sin valores perdidos: \itm{buying}, \itm{maint}, \itm{doors}, \itm{persons}, \itm{lug_boot}, \itm{safety} y la clase \itm{class} (\itm{unacc}, \itm{acc}, \itm{good}, \itm{vgood}). Al no contener variables numéricas cumple directamente el requisito del enunciado para aplicar Apriori, sin necesidad de discretización: cada fila se traduce a siete ítems \texttt{atributo=valor}. Con $\mathrm{min\_support}=0{,}05$ y $\mathrm{min\_confidence}=0{,}6$ se generan $85$ reglas, las diez primeras por lift en la Tabla~\ref{tab:car}.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption[Car Evaluation: diez reglas con mayor lift]{Car Evaluation: 10 reglas con mayor lift ($\mathrm{min\_support}=0{,}05$, $\mathrm{min\_confidence}=0{,}6$).}
+\label{tab:car}
+\begin{tabularx}{\linewidth}{Xrrr}
+\toprule
+Regla & Soporte & Conf. & Lift \\
+\midrule
+\itm{class=unacc, safety=high} $\Rightarrow$ \itm{persons=2} & 0{,}1111 & 0{,}6931 & 2{,}0794 \\
+\itm{class=unacc, persons=4} $\Rightarrow$ \itm{safety=low} & 0{,}1111 & 0{,}6154 & 1{,}8462 \\
+\itm{buying=high, maint=vhigh} $\Rightarrow$ \itm{class=unacc} & 0{,}0625 & 1{,}0000 & 1{,}4281 \\
+\itm{buying=high, persons=2} $\Rightarrow$ \itm{class=unacc} & 0{,}0833 & 1{,}0000 & 1{,}4281 \\
+\itm{buying=med, persons=2} $\Rightarrow$ \itm{class=unacc} & 0{,}0833 & 1{,}0000 & 1{,}4281 \\
+\itm{buying=med, safety=low} $\Rightarrow$ \itm{class=unacc} & 0{,}0833 & 1{,}0000 & 1{,}4281 \\
+\itm{buying=low, safety=low} $\Rightarrow$ \itm{class=unacc} & 0{,}0833 & 1{,}0000 & 1{,}4281 \\
+\itm{buying=low, persons=2} $\Rightarrow$ \itm{class=unacc} & 0{,}0833 & 1{,}0000 & 1{,}4281 \\
+\itm{buying=high, safety=low} $\Rightarrow$ \itm{class=unacc} & 0{,}0833 & 1{,}0000 & 1{,}4281 \\
+\itm{doors=5more, persons=2} $\Rightarrow$ \itm{class=unacc} & 0{,}0833 & 1{,}0000 & 1{,}4281 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Las dos reglas de mayor lift concretan las dos causas principales de inaceptabilidad entre los coches clasificados como \itm{unacc}: coches pequeños y seguros de dos plazas (\itm{class=unacc, safety=high} $\Rightarrow$ \itm{persons=2}, lift $2{,}0794$) y coches de cuatro plazas con seguridad baja (\itm{class=unacc, persons=4} $\Rightarrow$ \itm{safety=low}, lift $1{,}8462$). Las restantes reglas del top 10 son implicaciones deterministas hacia \itm{class=unacc}: comprar a precio alto con mantenimiento muy alto, o combinar dos plazas o seguridad baja, basta para que el coche sea inaceptable. Su confianza es $1{,}0000$ y todas comparten lift $1{,}4281 = 1/0{,}7002$, que es exactamente el inverso de la frecuencia base de \itm{class=unacc} ($1210/1728=0{,}7002$). Este valor moderado de lift ilustra que una regla puede ser una implicación perfecta y, aun así, no ser sorprendente si el consecuente ya es mayoritario.
+
+Un efecto importante del umbral de soporte es que no aparece ninguna regla cuyo consecuente sea \itm{acc}, \itm{good} o \itm{vgood}: las clases \itm{good} ($69$ ejemplos, $4{,}0\%$) y \itm{vgood} ($65$, $3{,}8\%$) tienen frecuencias inferiores a $0{,}05$, por lo que ningún itemset que las contenga supera \texttt{min\_support}. Para estudiar qué caracteriza a los coches aceptables o muy buenos habría que reducir el soporte mínimo y, previsiblemente, filtrar después por confianza y lift para descartar el aumento de reglas espurias.
+
+\section{Las 5 mejores reglas: confianza frente a lift}
+
+La confianza y el lift responden a preguntas distintas (Ec.~\eqref{eq:medidas}): la confianza mide cuántas veces se cumple el consecuente cuando aparece el antecedente, pero ignora la frecuencia base del consecuente; el lift corrige ese sesgo y mide cuánto se incrementa su probabilidad respecto al azar. Por ello, seleccionar por confianza favorece consecuentes muy frecuentes, a menudo triviales, mientras que seleccionar por lift favorece asociaciones sorprendentes, incluso con confianza moderada. Las Tablas~\ref{tab:conf_tit} y~\ref{tab:conf_bank} contrastan ambos \emph{top 5} en Titanic y Bank; la Figura~\ref{fig:conf_lift} sitúa cada selección en el plano confianza--lift.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Titanic: cinco mejores reglas según confianza y según lift.}
+\label{tab:conf_tit}
+\begin{tabularx}{\linewidth}{Xrrr}
+\toprule
+Regla & Soporte & Conf. & Lift \\
+\midrule
+\multicolumn{4}{l}{\emph{Top 5 por confianza}} \\
+\itm{Pclass=1, SibSp=1, Survived=yes} $\Rightarrow$ \itm{Fare=very_high} & 0{,}0595 & 1{,}0000 & 4{,}2227 \\
+\itm{Pclass=1, SibSp=1} $\Rightarrow$ \itm{Fare=very_high} & 0{,}0797 & 1{,}0000 & 4{,}2227 \\
+\itm{Parch=0, Pclass=1, SibSp=1} $\Rightarrow$ \itm{Fare=very_high} & 0{,}0572 & 1{,}0000 & 4{,}2227 \\
+\itm{Age=adult, Fare=very_high, Parch=0} $\Rightarrow$ \itm{Pclass=1} & 0{,}0516 & 1{,}0000 & 4{,}1250 \\
+\itm{Fare=very_high, Parch=0, SibSp=1} $\Rightarrow$ \itm{Pclass=1} & 0{,}0572 & 1{,}0000 & 4{,}1250 \\
+\midrule
+\multicolumn{4}{l}{\emph{Top 5 por lift}} \\
+\itm{Fare=very_high, Parch=0, Survived=yes} $\Rightarrow$ \itm{Pclass=1, Sex=female} & 0{,}0640 & 0{,}7215 & 6{,}8391 \\
+\itm{Pclass=1, Sex=female} $\Rightarrow$ \itm{Fare=very_high, Parch=0, Survived=yes} & 0{,}0640 & 0{,}6064 & 6{,}8391 \\
+\itm{Fare=very_high, Parch=0, Sex=female} $\Rightarrow$ \itm{Pclass=1, Survived=yes} & 0{,}0640 & 0{,}9828 & 6{,}4385 \\
+\itm{Fare=very_high, Survived=yes} $\Rightarrow$ \itm{Pclass=1, Sex=female} & 0{,}0943 & 0{,}6667 & 6{,}3191 \\
+\itm{Pclass=1, Sex=female} $\Rightarrow$ \itm{Fare=very_high, Survived=yes} & 0{,}0943 & 0{,}8936 & 6{,}3191 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Bank: cinco mejores reglas según confianza y según lift.}
+\label{tab:conf_bank}
+\begin{tabularx}{\linewidth}{Xrrr}
+\toprule
+Regla & Soporte & Conf. & Lift \\
+\midrule
+\multicolumn{4}{l}{\emph{Top 5 por confianza}} \\
+\itm{age=52_max, income=43759_max} $\Rightarrow$ \itm{save_act=YES} & 0{,}1267 & 1{,}0000 & 1{,}4493 \\
+\itm{current_act=YES, income=43759_max} $\Rightarrow$ \itm{save_act=YES} & 0{,}1050 & 1{,}0000 & 1{,}4493 \\
+\itm{income=43759_max} $\Rightarrow$ \itm{save_act=YES} & 0{,}1333 & 1{,}0000 & 1{,}4493 \\
+\itm{age=52_max, current_act=YES, income=43759_max} $\Rightarrow$ \itm{save_act=YES} & 0{,}1017 & 1{,}0000 & 1{,}4493 \\
+\itm{children=0, mortgage=NO, pep=NO, save_act=YES} $\Rightarrow$ \itm{married=YES} & 0{,}1217 & 0{,}9865 & 1{,}4947 \\
+\midrule
+\multicolumn{4}{l}{\emph{Top 5 por lift}} \\
+\itm{income=43759_max} $\Rightarrow$ \itm{age=52_max, current_act=YES, save_act=YES} & 0{,}1017 & 0{,}7625 & 4{,}0487 \\
+\itm{age=52_max, current_act=YES, save_act=YES} $\Rightarrow$ \itm{income=43759_max} & 0{,}1017 & 0{,}5398 & 4{,}0487 \\
+\itm{current_act=YES, income=43759_max} $\Rightarrow$ \itm{age=52_max, save_act=YES} & 0{,}1017 & 0{,}9683 & 3{,}8474 \\
+\itm{age=52_max, save_act=YES} $\Rightarrow$ \itm{income=43759_max} & 0{,}1267 & 0{,}5033 & 3{,}7748 \\
+\itm{income=43759_max} $\Rightarrow$ \itm{age=52_max, save_act=YES} & 0{,}1267 & 0{,}9500 & 3{,}7748 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{conf_vs_lift.png}
+\caption{Distribución confianza--lift de las reglas de Titanic y Bank, con los dos \emph{top 5} destacados; el tamaño del punto representa el soporte.}
+\label{fig:conf_lift}
+\end{figure}
+
+No hay ninguna regla común entre los dos \emph{top 5} ni en Titanic ni en Bank, mientras que en \emph{car} coinciden $3$ de $5$ (\itm{buying=high, maint=vhigh} $\Rightarrow$ \itm{class=unacc} y otras dos implicaciones hacia \itm{class=unacc}; las dos reglas de mayor lift, con confianzas $0{,}6931$ y $0{,}6154$, quedan fuera del \emph{top 5} por confianza). El motivo de la ausencia de solapamiento en Titanic y Bank es claro: las reglas de confianza máxima son implicaciones deterministas hacia ítems frecuentes (\itm{Fare=very_high}, \itm{Pclass=1} o \itm{save_act=YES}), con lifts de $4{,}13$--$4{,}22$ en Titanic y de solo $1{,}45$ en Bank, mientras que las de mayor lift llegan a $6{,}84$ y $4{,}05$ con confianzas entre $0{,}50$ y $0{,}98$.
+
+De la lectura conjunta se extrae información útil. En Titanic, \itm{Fare=very_high, Parch=0, Sex=female} $\Rightarrow$ \itm{Pclass=1, Survived=yes} combina una confianza muy alta ($0{,}9828$) con un lift de $6{,}4385$: identifica de forma casi determinista a supervivientes de primera clase. En cambio, \itm{Pclass=1, SibSp=1} $\Rightarrow$ \itm{Fare=very_high} (confianza $1{,}0000$, lift $4{,}2227$) es una regla estructural: los billetes caros definen la primera clase, así que no aporta conocimiento sobre supervivencia. En Bank, \itm{income=43759_max} $\Rightarrow$ \itm{age=52_max, save_act=YES} (confianza $0{,}9500$, lift $3{,}7748)$ resume el perfil del cliente de altos ingresos, y contrasta con \itm{income=43759_max} $\Rightarrow$ \itm{save_act=YES} (confianza $1{,}0000$, lift $1{,}4493$), que es la misma información pero diluida en un consecuente mucho más común. En definitiva, la mejor selección no maximiza una sola medida: exige confianza elevada, lift claramente superior a $1$ y soporte suficiente para que el patrón sea estable y accionable.
+
+\section[Efecto del soporte y la confianza mínimos (opcional)]{Efecto del soporte y la confianza mínimos\\(opcional)}
+
+Para el apartado opcional se estudia el conjunto Bank, con $11$ atributos nominales convertidos en $28$ ítems binarios. Se prueban los soportes mínimos $0{,}01$, $0{,}02$, $0{,}05$, $0{,}10$ y $0{,}20$, y las confianzas mínimas $0{,}2$, $0{,}4$, $0{,}6$ y $0{,}8$, contando las reglas con $\mathrm{lift}\geq1$ y antecedente y consecuente no vacíos. Para evitar repetir la búsqueda de Apriori por cada pareja de umbrales se calculan una sola vez los itemsets frecuentes por soporte con \texttt{mlxtend} \cite{mlxtend} y a continuación se filtran las reglas para cada confianza. La Tabla~\ref{tab:barrido} y la Figura~\ref{fig:sens} recogen el número de reglas y el lift máximo.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Número de reglas ($\mathrm{lift}\geq1$) en Bank según los umbrales mínimos de soporte y confianza.}
+\label{tab:barrido}
+\begin{tabular}{crrrr}
+\toprule
+\multicolumn{1}{c}{} & \multicolumn{4}{c}{$\mathrm{min\_confidence}$} \\
+\cmidrule(lr){2-5}
+$\mathrm{min\_support}$ & $0{,}2$ & $0{,}4$ & $0{,}6$ & $0{,}8$ \\
+\midrule
+$0{,}01$ & 910\,128 & 376\,991 & 160\,116 & 52\,016 \\
+$0{,}02$ & 255\,712 & 107\,347 & 41\,896  & 11\,575 \\
+$0{,}05$ & 33\,762  & 15\,601  & 5\,919   & 1\,221 \\
+$0{,}10$ & 5\,090   & 2\,692   & 1\,069   & 165 \\
+$0{,}20$ & 408     & 321     & 144     & 7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El soporte mínimo es el factor con mayor impacto: al reducirlo de $0{,}20$ a $0{,}01$ el número de reglas pasa de $408$ a $910\,128$ con confianza $0{,}2$ ($\times 2230$) y de $7$ a $52\,016$ con confianza $0{,}8$ ($\times 7430$). La razón es la explosión combinatoria de itemsets candidatos: con $28$ ítems binarios hay hasta $2^{28}$ subconjuntos posibles y la poda anti-monótona de Apriori solo elimina los que contienen subconjuntos infrecuentes. La confianza mínima actúa, en cambio, como un filtro monótono sobre las reglas ya generadas: nunca crea reglas nuevas y reduce su número de forma menos drástica (de $910\,128$ a $52\,016$ al pasar de $0{,}2$ a $0{,}8$ con soporte $0{,}01$, y de $408$ a $7$ con soporte $0{,}20$).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\linewidth]{sensibilidad_bank.png}
+\caption{Número de reglas (escala logarítmica) y lift máximo en Bank para cada combinación de umbrales.}
+\label{fig:sens}
+\end{figure}
+
+La interacción entre ambos parámetros pone de manifiesto el compromiso entre cantidad y calidad. Con $\mathrm{min\_support}=0{,}01$ aparece un lift máximo de $40{,}385$ procedente de combinaciones de ítems muy poco frecuentes: son coincidencias de unas pocas transacciones que no se generalizan y cuyo coste computacional es elevado. Al aumentar el soporte a $0{,}05$ el lift máximo baja a $5{,}455$ y el número de reglas cae a $33\,762$--$1221$; con $\mathrm{min\_support}=0{,}10$ (el umbral usado en el apartado 2) el máximo es $4{,}049$ y se obtiene un conjunto manejable de $5090$ reglas con confianza $0{,}2$ o $165$ con confianza $0{,}8$. Finalmente, con $\mathrm{min\_support}=0{,}20$ y $\mathrm{min\_confidence}=0{,}8$ solo sobreviven $7$ reglas, un ajuste demasiado restrictivo. En la práctica conviene elegir el soporte para controlar el coste y descartar patrones raros, y la confianza (complementada con el lift) para quedarse con implicaciones fiables e interpretables.
+
+\addcontentsline{toc}{section}{Bibliografía}
+\bibliographystyle{plain}
+\bibliography{bibliografia}
+\end{document}

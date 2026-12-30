@@ -1,0 +1,567 @@
+\documentclass[a4paper, 12pt,oneside]{article}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage[utf8]{inputenc}
+
+\usepackage{booktabs}
+\usepackage{tikz}
+
+\usepackage[spanish,linesnumbered,ruled,vlined]{algorithm2e}
+\SetKwFor{For}{Para}{hacer}{fin}
+\SetKwFor{ForEach}{Para cada}{hacer}{fin}
+\SetKwRepeat{Repeat}{Repetir}{hasta}
+\SetKwIF{If}{ElseIf}{Else}{Si}{entonces}{si no, si}{si no}{fin}
+\SetKw{KwTo}{hasta}
+\SetKw{Return}{Devolver}
+\SetKwInput{KwIn}{Entrada}
+\SetKwInput{KwOut}{Salida}
+
+
+\SetAlFnt{\small}                 % letra más pequeña dentro del algoritmo
+\SetInd{0.3em}{0.8em}             % sangría más estrecha
+\SetAlgoInsideSkip{}              % quita el espacio interno arriba/abajo
+\setlength{\algomargin}{1em}
+\setlength{\interspacetitleruled}{0pt}
+
+
+\usepackage[left = 35mm, right = 25mm, top = 25mm, height = 206mm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+
+\usepackage[skip=12pt,font=small]{caption}  %Tamaño de la leyenda
+\usepackage{subcaption}
+\usepackage{amsmath}
+\usepackage{afterpage}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[usenames,dvipsnames,svgnames,table]{xcolor}
+\usepackage{float}
+\usepackage{eurosym}
+\usepackage{enumitem}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{url}
+\usepackage{appendix}
+\usepackage[hidelinks]{hyperref}%para el hiperlink de las seccioness
+
+
+
+
+% FONTs
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}           % Needed for new symbols like € ?
+
+\usepackage[scaled]{berasans} % Font for the cover similar to Vera 33
+%\renewcommand*\familydefault{\sfdefault}  %% To use as the base font of the document is to be sans serif
+
+\usepackage{datetime}
+%\newdateformat{monthyeardate}{\monthname, \THEYEAR}
+\newcommand\Monthname[1][EMPTY]{
+  \ifnum1=#1Enero\else
+  \ifnum2=#1Febrero\else
+  \ifnum3=#1Marzo\else
+  \ifnum4=#1Abril\else
+  \ifnum5=#1Mayo\else
+  \ifnum6=#1Junio\else
+  \ifnum7=#1Julio\else
+  \ifnum8=#1Agosto\else
+  \ifnum9=#1Septiembre\else
+  \ifnum10=#1Octubre\else
+  \ifnum11=#1Noviembre\else
+  \ifnum12=#1Diciembre\else
+  \fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi
+}
+\newdateformat{monthyeardate}{%
+  \Monthname[\THEMONTH], \THEYEAR}
+%\newdateformat{monthyeardate}{\Monthname[\THEMONTH], \THEYEAR}
+
+% Entorno para código
+\newenvironment{code}{\captionsetup{type=listing}}{}    
+  
+ 
+
+\newfloat{diagrama}{htbp}{loc}
+\floatname{diagrama}{Diagrama}
+\newcommand{\listofdiagrams}{\listof{diagrama}{Índice de Diagramas de Flujo}}
+
+
+\graphicspath{ {Imagenes/}{../figuras/} }
+
+
+\input{Configuracion/confg_colores}
+
+%----------------------------------------------------------------------------------------
+%	ENCABEZADOS Y PIE DE PAGINA
+%----------------------------------------------------------------------------------------
+
+\pagestyle{fancy}
+	\fancypagestyle{cuerpo}{
+      \fancyfoot{}
+      \fancyfoot[L]{\Autor} %Autor
+      \fancyfoot[C]{}
+      \fancyfoot[R]{- \thepage \ -}
+      \fancyhead{}
+      \fancyhead[L]{\leftmark} %Nombre del documento
+      \fancyhead[R]{\includegraphics[height=1.8cm]{logo_uco}} %Logo Universidad
+      \renewcommand{\headrulewidth}{0.4pt}
+      \renewcommand{\footrulewidth}{0.4pt}
+      \setlength{\headheight}{65pt}
+    }
+    \fancypagestyle{índice}{
+      \fancyfoot{}
+      \fancyfoot[L]{\Autor} %Autor
+      \fancyfoot[R]{- \thepage \ -} %Asignatura
+      \fancyhead{}
+      \fancyhead[L]{\Titulo} %Nombre del documento
+      \fancyhead[R]{\includegraphics[height=1.8cm]{logo_uco}} %Logo
+      \renewcommand{\headrulewidth}{0.4pt}
+      \renewcommand{\footrulewidth}{0.4pt}
+      \setlength{\headheight}{65pt}
+      }
+      
+    \fancypagestyle{plain}{% % <-- this is new
+     \fancyfoot{}
+      \fancyfoot[L]{\Autor} %Autor
+      \fancyfoot[C]{} %ecc
+      \fancyfoot[R]{- \thepage \ -}
+      \fancyhead{}
+      \fancyhead[L]{\leftmark} %Nombre del documento
+      \fancyhead[R]{\includegraphics[height=1.8cm]{logo_uco}} %Logo Universidad
+      \renewcommand{\headrulewidth}{0.4pt}
+      \renewcommand{\footrulewidth}{0.4pt}
+      \setlength{\headheight}{65pt}
+    }
+  
+\setcounter{secnumdepth}{4}
+\pagestyle{empty}
+
+
+%%%%%%%%%
+% ANEXO %
+%%%%%%%%%
+
+% Para que ponga ANEXO en vez de APENDICE
+ \addto\captionsspanish{\renewcommand{\appendixname}{Anexo}} %para que ponga anexo y no apéndice.
+
+\raggedbottom  % Quita huecos grandes en blanco
+\emergencystretch=2em % Evita líneas demasiado largas con identificadores de código
+\begin{document}
+
+%%%%%%%%%%%
+% PORTADA %
+%%%%%%%%%%%
+\input{Portada/cover}
+\cleardoublepage
+
+
+%%%%%%%%%%%%%%
+% DEDICATORIA %
+%%%%%%%%%%%%%%
+\pagenumbering{Roman} % para comenzar la numeracion de paginas en numeros romanos
+\pagestyle{índice}
+\thispagestyle{índice}
+
+
+%%%%%%%%%%%%%%%%%%%%%%
+% RESUMEN Y ABSTRACT %
+%%%%%%%%%%%%%%%%%%%%%%
+%\input{0_resumen_y_abstract}
+
+%%%%%%%%%%%%%%%%%%
+% índice GENERAL %
+%%%%%%%%%%%%%%%%%%
+\thispagestyle{fancy} 
+
+\tableofcontents
+
+\cleardoublepage
+
+
+\cleardoublepage
+\listoftables
+\listofalgorithms
+\listoffigures
+% Descomentar las siguientes líneas si tienes pensado añadir diagramas de flujo.
+%\cleardoublepage
+%\phantomsection
+%\addcontentsline{toc}{chapter}{Índice de diagramas de flujo}
+%\listofdiagrams
+
+\cleardoublepage
+\phantomsection
+%\addcontentsline{toc}{chapter}{Lista de Acrónimos}
+
+%\include{lista_acronimos}
+
+%---------------------%
+%	CUERPO DE TEXTO   %
+%---------------------%
+
+\newpage
+
+\pagenumbering{arabic}
+\pagestyle{cuerpo}
+\thispagestyle{cuerpo}
+
+\section{Introducción}
+
+Esta práctica estudia la clasificación y la evaluación comparativa de modelos \cite{enunciado2} sobre 16 conjuntos de datos (15 de la \emph{UCI Machine Learning Repository} \cite{uci} junto con \emph{titanic}), usando \texttt{scikit-learn} \cite{pedregosa2011} (\texttt{p2\_common.py} y \texttt{practica\_2\_1.py} a \texttt{practica\_2\_4.py}). El preprocesado (imputación, estandarización y codificación \emph{one-hot}) se incluye dentro de un \texttt{Pipeline} para evitar fuga de datos. La evaluación usa validación cruzada estratificada de 10 particiones (semilla 42), reducida al mínimo número de ejemplos por clase en \emph{glass} (9), \emph{zoo} (4) y \emph{yeast} (5), con \emph{accuracy} y F1-macro como métricas. Las comparaciones múltiples se realizan con los tests no paramétricos de Demsar \cite{demsar2006}.
+
+\section{Comparación de modelos (Apartado 2.1)}
+
+\subsection{Conjuntos de datos y clasificadores (ejercicios 1--3)}
+
+La Tabla~\ref{tab:p21_datasets} resume los 16 conjuntos obtenidos. Se comparan tres clasificadores con hiperparámetros fijados a priori: \texttt{DecisionTreeClassifier(random\_state=42)}, \texttt{KNeighborsClassifier(n\_neighbors=5)} y \texttt{SVC(kernel=rbf, C=1, gamma=scale, random\_state=42)}.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Conjuntos de datos (ejercicio 1).}
+\label{tab:p21_datasets}
+\begin{tabular}{lrrrrr}
+\toprule
+Dataset & Instancias & Atributos & Clases & Mín./clase & Perdidos \\
+\midrule
+titanic        &  891 &  7 &  2 & 342 & 179 \\
+iris           &  150 &  4 &  3 &  50 &   0 \\
+breast-cancer  &  286 &  9 &  2 &  85 &   0 \\
+vote           &  435 & 16 &  2 & 168 & 392 \\
+wdbc           &  569 & 30 &  2 & 212 &   0 \\
+pima           &  768 &  8 &  2 & 268 &   0 \\
+hepatitis      &  155 & 19 &  2 &  32 & 167 \\
+wine           &  178 & 13 &  3 &  48 &   0 \\
+glass          &  214 &  9 &  6 &   9 &   0 \\
+zoo            &  101 & 16 &  7 &   4 &   0 \\
+balance-scale  &  625 &  4 &  3 &  49 &   0 \\
+car            & 1728 &  6 &  4 &  65 &   0 \\
+cmc            & 1473 &  9 &  3 & 333 &   0 \\
+dermatology    &  366 & 34 &  6 &  20 &   8 \\
+yeast          & 1484 &  8 & 10 &   5 &   0 \\
+segment        & 2310 & 19 &  7 & 330 &   0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{\emph{Accuracy} y F1-macro de CV (ejercicios 3.1 y 3.2).}
+\label{tab:p21_metricas}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{Accuracy} & \multicolumn{3}{c}{F1-macro} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Dataset & DT & k-NN & SVM & DT & k-NN & SVM \\
+\midrule
+balance-scale & 0{,}7874 & 0{,}8320 & 0{,}9024 & 0{,}5772 & 0{,}5957 & 0{,}6263 \\
+breast-cancer & 0{,}6552 & 0{,}7486 & 0{,}7342 & 0{,}5849 & 0{,}5697 & 0{,}5780 \\
+car           & 0{,}9717 & 0{,}8142 & 0{,}9734 & 0{,}9346 & 0{,}4151 & 0{,}9319 \\
+cmc           & 0{,}4759 & 0{,}4793 & 0{,}5458 & 0{,}4516 & 0{,}4593 & 0{,}5187 \\
+dermatology   & 0{,}9508 & 0{,}9617 & 0{,}9699 & 0{,}9366 & 0{,}9594 & 0{,}9670 \\
+glass         & 0{,}7011 & 0{,}6677 & 0{,}6870 & 0{,}6121 & 0{,}5420 & 0{,}5423 \\
+hepatitis     & 0{,}7596 & 0{,}8638 & 0{,}8571 & 0{,}6571 & 0{,}7676 & 0{,}7620 \\
+iris          & 0{,}9333 & 0{,}9600 & 0{,}9600 & 0{,}9320 & 0{,}9588 & 0{,}9597 \\
+pima          & 0{,}7029 & 0{,}7342 & 0{,}7630 & 0{,}6730 & 0{,}6956 & 0{,}7245 \\
+segment       & 0{,}9628 & 0{,}9403 & 0{,}9407 & 0{,}9628 & 0{,}9397 & 0{,}9400 \\
+titanic       & 0{,}7710 & 0{,}8024 & 0{,}8215 & 0{,}7561 & 0{,}7873 & 0{,}8027 \\
+vote          & 0{,}9381 & 0{,}9334 & 0{,}9586 & 0{,}9349 & 0{,}9303 & 0{,}9566 \\
+wdbc          & 0{,}9262 & 0{,}9701 & 0{,}9754 & 0{,}9208 & 0{,}9674 & 0{,}9736 \\
+wine          & 0{,}9052 & 0{,}9722 & 0{,}9778 & 0{,}9076 & 0{,}9729 & 0{,}9773 \\
+yeast         & 0{,}5054 & 0{,}5741 & 0{,}6004 & 0{,}3706 & 0{,}5424 & 0{,}5522 \\
+zoo           & 0{,}9704 & 0{,}9215 & 0{,}9800 & 0{,}8667 & 0{,}8476 & 0{,}9202 \\
+\midrule
+Media         & 0{,}8073 & 0{,}8235 & 0{,}8530 & 0{,}7549 & 0{,}7469 & 0{,}7958 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El SVM obtiene la mayor media en ambas métricas; F1-macro resulta más informativa que \emph{accuracy} en problemas desbalanceados como \emph{car} (k-NN: 0{,}8142 de \emph{accuracy} pero 0{,}4151 de F1) o \emph{yeast}.
+
+\subsection{Tests estadísticos (ejercicios 4--6)}
+
+Los rangos medios de Friedman (1 = mejor) son SVM $1{,}312$, k-NN $2{,}125$ y árbol $2{,}562$; Friedman da $\chi^2 = 12{,}8750$ ($p = 0{,}001600$) e Iman-Davenport $F(2,30) = 10{,}0980$ ($p = 0{,}000443$), por lo que existen diferencias significativas. La Figura~\ref{fig:friedman21} representa los rangos junto con el diagrama de diferencias críticas.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.80\linewidth]{friedman_ranks_2_1.png}
+\caption{Rangos medios de Friedman y diagrama CD de Nemenyi para los tres clasificadores (ejercicio 4).}
+\label{fig:friedman21}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Wilcoxon por parejas y ajuste de Holm frente al mejor (ejercicios 4 y 5).}
+\label{tab:p21_wilcoxon}
+\begin{tabular}{lrrrr}
+\toprule
+Comparación & Victorias & $p$ (Wilcoxon) & $p$ (Holm) & Significativo \\
+\midrule
+Árbol vs k-NN  & 5 / 11  & 0{,}17535 & --      & No \\
+Árbol vs SVM   & 2 / 14  & 0{,}00101 & 0{,}00201 & Sí \\
+k-NN vs SVM    & 3 / 13  & 0{,}00269 & 0{,}00269 & Sí \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El procedimiento de Holm confirma que el SVM (mejor rango) supera significativamente a los otros dos. El procedimiento de Bonferroni-Dunn ($N=16$, $k=3$, $\mathrm{CD}=0{,}8286$, Figura~\ref{fig:bonf21}) solo marca como significativa la diferencia árbol--SVM ($1{,}2500$), mientras que árbol--k-NN ($0{,}4375$) y k-NN--SVM ($0{,}8125$) quedan por debajo del umbral.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.80\linewidth]{bonferroni_dunn_2_1.png}
+\caption{Diagrama de diferencias críticas de Bonferroni-Dunn (ejercicio 6).}
+\label{fig:bonf21}
+\end{figure}
+
+\subsection{Validación de hiperparámetros (ejercicio 7)}
+
+Se aplica \texttt{GridSearchCV} al SVM con la rejilla de $C \in \{1,10,100,1000\}$, $\gamma \in \{0{,}01,0{,}1,1{,}0\}$ para RBF y $C$ para lineal, con CV interna de 5 particiones. La exactitud media sube de $0{,}8530$ (SVM RBF fijo) a $0{,}8659$; Wilcoxon: gana la versión ajustada en 15 datasets, empata en 1 ($p = 0{,}00065$). Las mayores mejoras aparecen en \emph{balance-scale} ($0{,}9024 \to 0{,}9632$), \emph{car} y \emph{segment} ($+0{,}0260$) y \emph{breast-cancer} ($+0{,}0246$). La estimación es ligeramente optimista al seleccionar y evaluar hiperparámetros sobre las mismas particiones; una comparación sin sesgo requiere CV anidada.
+
+\subsection{Ejercicios opcionales (8--10)}
+
+Con \emph{hold out} 66\,\%/33\,\% (30 repeticiones) frente a CV de 10 particiones, las medias son similares (k-NN: $0{,}8235$ vs.\ $0{,}8242 \pm 0{,}0197$; árbol: $0{,}8073$ vs.\ $0{,}8036 \pm 0{,}0255$), pero el \emph{hold out} tiene mayor variabilidad y entrena con menos datos, con diferencias acusadas en \emph{car} (k-NN $+0{,}0749$) y \emph{glass} (árbol $-0{,}0340$). En \emph{pima} (binario), las curvas ROC de la Figura~\ref{fig:roc21} dan $\mathrm{AUC}=0{,}6096$ para el árbol y $0{,}7751$ para k-NN. El test de Nemenyi sobre 10 datasets (CD $=1{,}0481$, Figura~\ref{fig:nemenyi21}) solo encuentra diferencia significativa entre árbol y SVM ($p = 0{,}0199$).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.52\linewidth]{roc_2_1.png}
+\caption{Curvas ROC de árbol y k-NN en \emph{pima} (ejercicio 9).}
+\label{fig:roc21}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.80\linewidth]{nemenyi_2_1.png}
+\caption{Rangos medios y diagrama CD de Nemenyi sobre 10 datasets (ejercicio 10).}
+\label{fig:nemenyi21}
+\end{figure}
+
+\section{Métodos alternativos de clasificación (Apartado 2.2)}
+
+\subsection{RIPPER frente al árbol de decisión (ejercicios 1--2)}
+
+Se seleccionan cuatro problemas binarios con atributos nominales: \emph{titanic}, \emph{breast-cancer}, \emph{vote} y \emph{hepatitis}. Se aplica RIPPER (\texttt{wittgenstein} \cite{moscovitz2023}) y se compara con el árbol sobre las mismas particiones estratificadas.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Métricas medias de RIPPER y del árbol (ejercicio 2).}
+\label{tab:p22_ripper}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{4}{c}{RIPPER} & \multicolumn{2}{c}{Árbol} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-7}
+Dataset & \emph{Acc} & F1 & Prec. & Rec. & \emph{Acc} & F1 \\
+\midrule
+titanic       & 0{,}8080 & 0{,}6872 & 0{,}9117 & 0{,}5585 & 0{,}7710 & 0{,}6965 \\
+breast-cancer & 0{,}7207 & 0{,}2577 & 0{,}5500 & 0{,}1806 & 0{,}6552 & 0{,}4171 \\
+vote          & 0{,}9564 & 0{,}9635 & 0{,}9809 & 0{,}9476 & 0{,}9381 & 0{,}9489 \\
+hepatitis     & 0{,}7475 & 0{,}2316 & 0{,}2317 & 0{,}2583 & 0{,}7596 & 0{,}4733 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Las reglas aprendidas son directamente interpretables, por ejemplo en \emph{vote}: \texttt{v4=n} $\lor$ \texttt{(v11=y $\wedge$ v12=n)} $\lor$ \texttt{(v3=y $\wedge$ v7=n)} predice \emph{democrat}, y en \emph{titanic} destaca \texttt{Sex=female $\wedge$ Pclass=1}. RIPPER gana en \emph{accuracy} en 3 de 4 problemas (Wilcoxon $p = 0{,}25$, sin potencia con $N=4$), pero sus reglas son conservadoras en las clases minoritarias de \emph{breast-cancer} y \emph{hepatitis}: alta precisión y baja recuperación, por lo que el árbol obtiene mejor F1 en esos dos casos.
+
+\subsection{SVM lineal y búsqueda de hiperparámetros (ejercicios 3--4)}
+
+Se entrena un SVM de kernel lineal con $C=1$ sobre los 16 datasets y se compara con el árbol; a continuación se aplica \texttt{GridSearchCV} con la rejilla del enunciado ($C \in \{1,10,100,1000\}$ y $\gamma \in \{0{,}01,0{,}1,1{,}0\}$ para RBF, $C$ para lineal) con CV interna de 5 particiones.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{\emph{Accuracy}: SVM lineal ($C=1$), árbol y SVM con grid search (ejercicios 3 y 4).}
+\label{tab:p22_svm}
+\begin{tabular}{lrrrr}
+\toprule
+Dataset & SVM lin. & Árbol & SVM grid & Mejora \\
+\midrule
+titanic       & 0{,}7991 & 0{,}7710 & 0{,}8204 &  0{,}0213 \\
+iris          & 0{,}9467 & 0{,}9333 & 0{,}9733 &  0{,}0267 \\
+breast-cancer & 0{,}6897 & 0{,}6552 & 0{,}7588 &  0{,}0691 \\
+vote          & 0{,}9540 & 0{,}9381 & 0{,}9609 &  0{,}0070 \\
+wdbc          & 0{,}9719 & 0{,}9262 & 0{,}9807 &  0{,}0087 \\
+pima          & 0{,}7734 & 0{,}7029 & 0{,}7708 & -0{,}0026 \\
+hepatitis     & 0{,}8517 & 0{,}7596 & 0{,}8581 &  0{,}0064 \\
+wine          & 0{,}9663 & 0{,}9052 & 0{,}9887 &  0{,}0224 \\
+glass         & 0{,}6397 & 0{,}7011 & 0{,}7056 &  0{,}0660 \\
+zoo           & 0{,}9604 & 0{,}9704 & 0{,}9800 &  0{,}0196 \\
+balance-scale & 0{,}9166 & 0{,}7874 & 0{,}9840 &  0{,}0674 \\
+car           & 0{,}9404 & 0{,}9717 & 0{,}9994 &  0{,}0590 \\
+cmc           & 0{,}4949 & 0{,}4759 & 0{,}5587 &  0{,}0638 \\
+dermatology   & 0{,}9643 & 0{,}9508 & 0{,}9781 &  0{,}0137 \\
+yeast         & 0{,}5863 & 0{,}5054 & 0{,}6025 &  0{,}0162 \\
+segment       & 0{,}9494 & 0{,}9628 & 0{,}9684 &  0{,}0190 \\
+\midrule
+Media         & 0{,}8378 & 0{,}8073 & 0{,}8680 &  0{,}0302 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El SVM lineal supera al árbol en 12 de 16 datasets ($0{,}8378$ frente a $0{,}8073$; Wilcoxon $p = 0{,}02139$), con mayores ventajas en \emph{balance-scale}, \emph{hepatitis}, \emph{yeast} y \emph{pima}; el árbol gana en \emph{glass}, \emph{zoo}, \emph{car} y \emph{segment}. La búsqueda en rejilla eleva la media a $0{,}8680$ y gana en 15 de 16 problemas ($p = 0{,}00006$), eligiendo casi siempre un kernel RBF con $C \in \{1,10,100,1000\}$ y $\gamma \in \{0{,}01,0{,}1\}$. Las mejoras mayores llegan a \emph{breast-cancer} ($+0{,}0691$), \emph{balance-scale} ($+0{,}0674$) y \emph{glass} ($+0{,}0660$). Al ajustar y evaluar sobre las mismas particiones, esta cifra es optimista frente a una CV anidada.
+
+\subsection{Alta dimensionalidad: ARCENE (opcional, ejercicio 5)}
+
+Sobre \emph{ARCENE} (100 instancias, 10\,000 atributos, 2 clases), con CV estratificada de 5 particiones, el SVM lineal alcanza $\emph{accuracy}=0{,}8100$ (F1 $0{,}8069$), el SVM RBF $0{,}7300$ y el árbol $0{,}6400$. El test de McNemar entre SVM lineal y árbol da $b=27$ (acierta solo SVM), $c=10$ (acierta solo el árbol), $p=0{,}007632$ (exacto; $\chi^2=6{,}9189$, $p=0{,}008529$): el SVM es significativamente mejor, porque la regularización L2 controla la dimensionalidad mientras que el árbol sobreajusta umbrales sobre variables ruidosas.
+
+\section{Clasificación usando agrupaciones de clasificadores (Apartado 2.3)}
+
+\subsection{Métodos base, Bagging y Boosting (ejercicios 1--2.3)}
+
+Se toman como bases un árbol de decisión y un SVM RBF ($C=1$, $\gamma=$ \emph{scale}). Sobre cada uno de los 16 datasets se evalúan por CV de 10 particiones las bases, \texttt{BaggingClassifier} (10 estimadores) y dos boosting: \texttt{AdaBoostClassifier} (toconos de profundidad 1, 50 estimadores) y \texttt{GradientBoostingClassifier} (100 estimadores, $\eta=0{,}1$, profundidad 3).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{\emph{Accuracy} media de CV de las bases y las agrupaciones (ejercicios 2.1--2.3).}
+\label{tab:p23_acc}
+\begin{tabular}{lrrrrrr}
+\toprule
+Dataset & Base DT & Bag(DT) & Ada(DT) & GB & Base SVM & Bag(SVM) \\
+\midrule
+balance-scale & 0{,}7874 & 0{,}8066 & 0{,}8976 & 0{,}8673 & 0{,}9024 & 0{,}9024 \\
+breast-cancer & 0{,}6552 & 0{,}7039 & 0{,}7245 & 0{,}6824 & 0{,}7342 & 0{,}7381 \\
+car           & 0{,}9717 & 0{,}9740 & 0{,}8466 & 0{,}9838 & 0{,}9734 & 0{,}9722 \\
+cmc           & 0{,}4759 & 0{,}5010 & 0{,}5479 & 0{,}5608 & 0{,}5458 & 0{,}5580 \\
+dermatology   & 0{,}9508 & 0{,}9673 & 0{,}5710 & 0{,}9672 & 0{,}9699 & 0{,}9672 \\
+glass         & 0{,}7011 & 0{,}7478 & 0{,}5511 & 0{,}7570 & 0{,}6870 & 0{,}6449 \\
+hepatitis     & 0{,}7596 & 0{,}8058 & 0{,}8575 & 0{,}8446 & 0{,}8571 & 0{,}8637 \\
+iris          & 0{,}9333 & 0{,}9333 & 0{,}9533 & 0{,}9467 & 0{,}9600 & 0{,}9600 \\
+pima          & 0{,}7029 & 0{,}7474 & 0{,}7551 & 0{,}7655 & 0{,}7630 & 0{,}7630 \\
+segment       & 0{,}9628 & 0{,}9745 & 0{,}8316 & 0{,}9801 & 0{,}9407 & 0{,}9385 \\
+titanic       & 0{,}7710 & 0{,}8092 & 0{,}7968 & 0{,}8092 & 0{,}8215 & 0{,}8159 \\
+vote          & 0{,}9381 & 0{,}9381 & 0{,}9471 & 0{,}9449 & 0{,}9586 & 0{,}9563 \\
+wdbc          & 0{,}9262 & 0{,}9438 & 0{,}9631 & 0{,}9596 & 0{,}9754 & 0{,}9789 \\
+wine          & 0{,}9052 & 0{,}9667 & 0{,}9382 & 0{,}9389 & 0{,}9778 & 0{,}9833 \\
+yeast         & 0{,}5054 & 0{,}5627 & 0{,}4872 & 0{,}5998 & 0{,}6004 & 0{,}6011 \\
+zoo           & 0{,}9704 & 0{,}9804 & 0{,}9408 & 0{,}9504 & 0{,}9800 & 0{,}9408 \\
+\midrule
+Media         & 0{,}8073 & 0{,}8352 & 0{,}7881 & 0{,}8474 & 0{,}8530 & 0{,}8490 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Comparación estadística y conclusiones (ejercicios 2.4--3)}
+
+Los rangos medios son Base SVM $2{,}344$, Bag(SVM) $2{,}406$, GradientBoosting $2{,}969$, Bag(DT) $3{,}750$, AdaBoost(DT) $4{,}344$ y Base DT $5{,}188$. Iman-Davenport: $F(5,75) = 8{,}7288$, $p = 0{,}000001$, por lo que hay diferencias significativas y se aplican comparaciones por parejas con Wilcoxon y ajuste de Holm.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Wilcoxon de cada agrupación frente a su base y frente a la otra base, con ajuste de Holm (ejercicio 2.4).}
+\label{tab:p23_wilcoxon}
+\begin{tabular}{lrrrr}
+\toprule
+Comparación & Victorias & $p$ & $p_{\mathrm{Holm}}$ \\
+\midrule
+Bag(DT) vs Base DT        & 14 / 0 / 2 & 0{,}00098 & 0{,}00589 \\
+Bag(SVM) vs Base SVM      &  8 / 7 / 1 & 0{,}90956 & 1{,}00000 \\
+AdaBoost(DT) vs Base DT   & 10 / 6 / 0 & 0{,}89993 & 1{,}00000 \\
+AdaBoost(DT) vs Base SVM  &  2 / 14 / 0 & 0{,}00015 & 0{,}00122 \\
+GradientBoosting vs Base DT  & 15 / 1 / 0 & 0{,}00043 & 0{,}00299 \\
+GradientBoosting vs Base SVM &  5 / 11 / 0 & 0{,}25223 & 0{,}75668 \\
+Bag(DT) vs Base SVM       &  4 / 12 / 0 & 0{,}04431 & 0{,}17725 \\
+Bag(SVM) vs Base DT       & 13 / 3 / 0 & 0{,}00919 & 0{,}04593 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Bagging mejora de forma significativa al árbol (inestable) al promediar árboles bootstrap, pero no al SVM (estable). GradientBoosting supera claramente al árbol sin diferencias frente al SVM, mientras que AdaBoost con 50 tocones es el peor método (destaca \emph{dermatology}, $0{,}5710$, por SAMME con seis clases). En conjunto, el clasificador base influye más que el envoltorio: partir del SVM da mejores resultados, y la ganancia del agrupamiento es mayor cuanto más inestable es la base.
+
+\subsection{Influencia de la validación de hiperparámetros (opcional, ejercicio 4)}
+
+Ajustando hiperparámetros con \texttt{GridSearchCV} sobre seis datasets, la mejora media de \emph{accuracy} es de $0{,}0300$ para Base DT, $0{,}0121$ para Bag(DT), $0{,}0064$ para Base SVM y $0{,}0000$ para AdaBoost(DT). Los ensembles tienen más parámetros que ajustar (estimadores, tasa de aprendizaje, base), pero la mejora observada es optimista al elegir y evaluar sobre las mismas particiones.
+
+\section{Clasificación usando método multiclase (Apartado 2.4)}
+
+\subsection{Conjuntos de datos y estrategias (ejercicios 1--3)}
+
+Se seleccionan los 10 conjuntos con más de dos clases y se usa \texttt{LinearSVC} con $C=1$ como clasificador binario base. Se compara su aplicación directa con \texttt{OneVsOneClassifier} (OVO, $K(K-1)/2$ modelos), \texttt{OneVsRestClassifier} (OVA, $K$ modelos) y \texttt{OutputCodeClassifier} (ECOC, códigos binarios aleatorios con \emph{code\_size}=1{,}5 y decodificación por distancia de Hamming).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{\emph{Accuracy} de CV de las estrategias multiclase (ejercicios 2 y 3).}
+\label{tab:p24_acc}
+\begin{tabular}{lrrrr}
+\toprule
+Dataset & Base & OVO & OVA & ECOC (aleatorio) \\
+\midrule
+balance-scale & 0{,}8672 & 0{,}9023 & 0{,}8672 & 0{,}8672 \\
+car           & 0{,}8889 & 0{,}9363 & 0{,}8889 & 0{,}8200 \\
+cmc           & 0{,}5023 & 0{,}5057 & 0{,}5023 & 0{,}5023 \\
+dermatology   & 0{,}9617 & 0{,}9671 & 0{,}9617 & 0{,}8251 \\
+glass         & 0{,}6258 & 0{,}6538 & 0{,}6258 & 0{,}5604 \\
+iris          & 0{,}9400 & 0{,}9667 & 0{,}9400 & 0{,}9400 \\
+segment       & 0{,}9147 & 0{,}9524 & 0{,}9147 & 0{,}8771 \\
+wine          & 0{,}9830 & 0{,}9719 & 0{,}9830 & 0{,}9830 \\
+yeast         & 0{,}5795 & 0{,}5863 & 0{,}5795 & 0{,}5351 \\
+zoo           & 0{,}9604 & 0{,}9704 & 0{,}9604 & 0{,}9504 \\
+\midrule
+Media         & 0{,}8224 & 0{,}8413 & 0{,}8224 & 0{,}7861 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+OVO obtiene la mayor media, seguida de Base y OVA (idénticas porque \texttt{LinearSVC} ya resuelve multiclase internamente con OVA). ECOC con códigos aleatorios es la peor en los problemas con más clases, donde la codificación aleatoria introduce ruido.
+
+\subsection{ECOC con matriz exhaustiva (opcional, ejercicio 4)}
+
+Para los cinco problemas con $K \le 4$ se construyen todas las $2^{K-1}-1$ particiones binarias no equivalentes (3 columnas para $K=3$, 7 para $K=4$).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{\emph{Accuracy} con ECOC exhaustivo frente a los demás métodos (ejercicio 4).}
+\label{tab:p24_ecoc}
+\begin{tabular}{lccccc}
+\toprule
+Dataset ($K$) & Base & OVO & OVA & ECOC aleat. & ECOC exhaust. \\
+\midrule
+iris (3)          & 0{,}9400 & 0{,}9667 & 0{,}9400 & 0{,}9400 & 0{,}7333 \\
+wine (3)          & 0{,}9830 & 0{,}9719 & 0{,}9830 & 0{,}9830 & 0{,}9722 \\
+balance-scale (3) & 0{,}8672 & 0{,}9023 & 0{,}8672 & 0{,}8672 & 0{,}9166 \\
+car (4)           & 0{,}8889 & 0{,}9363 & 0{,}8889 & 0{,}8200 & 0{,}8628 \\
+cmc (3)           & 0{,}5023 & 0{,}5057 & 0{,}5023 & 0{,}5023 & 0{,}4541 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Wilcoxon (exhaustivo vs.\ base, $N=5$): gana el exhaustivo en 1 y la base en 4 ($p=0{,}43750$). La codificación exhaustiva elimina el azar, pero no mejora el rendimiento y su número de clasificadores crece exponencialmente con $K$.
+
+\subsection{Comparación estadística y conclusiones (ejercicios 5--7)}
+
+Los rangos medios son OVO $1{,}300$, Base $2{,}600$, OVA $2{,}600$ y ECOC $3{,}500$; Iman-Davenport da $F(3,27) = 8{,}7165$ ($p = 0{,}000331$). De las seis comparaciones por parejas con Wilcoxon, solo OVO frente a ECOC resiste el ajuste de Holm ($p = 0{,}00586$, $p_{\mathrm{Holm}} = 0{,}03516$); el resto queda en $p_{\mathrm{Holm}} \ge 0{,}09766$. El test de Nemenyi ($N=10$, $k=4$, $\mathrm{CD}=1{,}4832$, Figura~\ref{fig:nemenyi24}) coincide: únicamente OVO frente a ECOC es significativo ($p=0{,}0008$).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.80\linewidth]{nemenyi_2_4.png}
+\caption{Rangos medios y diagrama CD de Nemenyi para los métodos multiclase (ejercicio 6).}
+\label{fig:nemenyi24}
+\end{figure}
+
+En conclusión, OVO es la descomposición más eficaz y robusta cuando las clases se solapan, a costa de entrenar más modelos; OVA equivale al clasificador directo con \texttt{LinearSVC}, y ECOC con códigos aleatorios añade redundancia pero necesita una codificación adecuada para no degradar el resultado.
+
+\section{Conclusiones}
+
+\begin{itemize}
+\item El SVM supera en media al k-NN y al árbol en los 16 problemas, también en F1-macro con clases desbalanceadas, con diferencias significativas según Friedman/Iman-Davenport y Holm.
+\item La validación de hiperparámetros mejora al SVM de forma significativa ($0{,}8530 \to 0{,}8659$), aunque requiere CV anidada para evitar estimaciones optimistas.
+\item RIPPER ofrece reglas interpretables y buena \emph{accuracy} en atributos nominales, pero es conservador en clases minoritarias; el SVM lineal supera al árbol en alta dimensionalidad (ARCENE, $\mathrm{McNemar}\ p < 0{,}05$).
+\item En los ensembles el clasificador base importa más que el envoltorio: Bagging reduce la varianza del árbol (14/16 mejoras) pero no mejora un SVM ya estable.
+\item Entre las estrategias multiclase, OVO obtiene el mejor rango medio y destaca frente a ECOC con códigos aleatorios, mientras que OVA coincide con el \texttt{LinearSVC} directo.
+\end{itemize}
+
+\newpage
+\pagenumbering{arabic}\nocite{*}
+\addcontentsline{toc}{section}{Bibliografía}
+\bibliographystyle{plain}
+\bibliography{bibliografia}
+\end{document}

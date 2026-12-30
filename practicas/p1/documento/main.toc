@@ -1,0 +1,21 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {section}{\numberline {1}Introducción}{1}{section.1}%
+\contentsline {section}{\numberline {2}Datos (Apartado 1.1)}{1}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Conjuntos de datos seleccionados}{1}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Metodología: clasificadores y medida de error}{1}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Resultados sobre los datos originales}{1}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Normalización y estandarización}{2}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.5}Análisis en componentes principales}{2}{subsection.2.5}%
+\contentsline {subsection}{\numberline {2.6}Muestreo aleatorio y estratificado}{2}{subsection.2.6}%
+\contentsline {subsection}{\numberline {2.7}Imputación de valores perdidos}{4}{subsection.2.7}%
+\contentsline {subsection}{\numberline {2.8}Selección de características (opcional)}{5}{subsection.2.8}%
+\contentsline {subsection}{\numberline {2.9}Discretización}{5}{subsection.2.9}%
+\contentsline {section}{\numberline {3}Exploración de datos (Apartado 1.2)}{5}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Conjuntos de datos y transformaciones previas}{5}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Diagramas de caja (box plots)}{7}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Matriz de diagramas de dispersión}{7}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Correlación entre variables}{11}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}Correlación entre instancias}{14}{subsection.3.5}%
+\contentsline {subsection}{\numberline {3.6}Mapas de calor separados por clases (opcional)}{16}{subsection.3.6}%
+\contentsline {subsection}{\numberline {3.7}Coordenadas paralelas (opcional)}{18}{subsection.3.7}%
+\contentsline {section}{\numberline {4}Conclusiones}{19}{section.4}%

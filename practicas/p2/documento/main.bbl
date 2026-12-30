@@ -1,0 +1,101 @@
+\begin{thebibliography}{10}
+
+\bibitem{enunciado2}
+{Departamento de Inform{\'a}tica y An{\'a}lisis Num{\'e}rico}.
+\newblock Pr{\'a}ctica 2: Clasificaci{\'o}n y evaluaci{\'o}n de modelos
+  (apartados 2.1--2.4).
+\newblock Enunciado de la pr{\'a}ctica, asignatura Miner{\'i}a de Datos,
+  Universidad de C{\'o}rdoba, 2026.
+
+\bibitem{uci}
+Dheeru Dua and Casey Graff.
+\newblock {UCI} machine learning repository.
+\newblock {\em University of California, Irvine, School of Information and
+  Computer Sciences}, 2017.
+
+\bibitem{iris}
+Ronald~Aylmer Fisher.
+\newblock Iris data set.
+\newblock UCI Machine Learning Repository, 1936.
+
+\bibitem{titanic}
+{Kaggle}.
+\newblock Titanic: Machine learning from disaster.
+\newblock Kaggle, 2012.
+
+\bibitem{vote}
+{UCI Machine Learning Repository}.
+\newblock Congressional voting records data set.
+\newblock UCI Machine Learning Repository, 1987.
+
+\bibitem{glass}
+{UCI Machine Learning Repository}.
+\newblock Glass identification data set.
+\newblock UCI Machine Learning Repository, 1987.
+
+\bibitem{zoo}
+{UCI Machine Learning Repository}.
+\newblock Zoo data set.
+\newblock UCI Machine Learning Repository, 1987.
+
+\bibitem{hepatitis}
+{UCI Machine Learning Repository}.
+\newblock Hepatitis data set.
+\newblock UCI Machine Learning Repository, 1988.
+
+\bibitem{segment}
+{UCI Machine Learning Repository}.
+\newblock Image segmentation data set.
+\newblock UCI Machine Learning Repository, 1990.
+
+\bibitem{pima}
+{UCI Machine Learning Repository}.
+\newblock Pima indians diabetes data set.
+\newblock UCI Machine Learning Repository, 1990.
+
+\bibitem{wine}
+{UCI Machine Learning Repository}.
+\newblock Wine data set.
+\newblock UCI Machine Learning Repository, 1991.
+
+\bibitem{breast_cancer}
+{UCI Machine Learning Repository}.
+\newblock Breast cancer data set.
+\newblock UCI Machine Learning Repository, 1992.
+
+\bibitem{balance_scale}
+{UCI Machine Learning Repository}.
+\newblock Balance scale data set.
+\newblock UCI Machine Learning Repository, 1994.
+
+\bibitem{wdbc}
+{UCI Machine Learning Repository}.
+\newblock Breast cancer wisconsin (diagnostic) data set.
+\newblock UCI Machine Learning Repository, 1995.
+
+\bibitem{yeast}
+{UCI Machine Learning Repository}.
+\newblock Yeast data set.
+\newblock UCI Machine Learning Repository, 1996.
+
+\bibitem{car}
+{UCI Machine Learning Repository}.
+\newblock Car evaluation data set.
+\newblock UCI Machine Learning Repository, 1997.
+
+\bibitem{cmc}
+{UCI Machine Learning Repository}.
+\newblock Contraceptive method choice data set.
+\newblock UCI Machine Learning Repository, 1997.
+
+\bibitem{dermatology}
+{UCI Machine Learning Repository}.
+\newblock Dermatology data set.
+\newblock UCI Machine Learning Repository, 1998.
+
+\bibitem{arcene}
+{UCI Machine Learning Repository}.
+\newblock {ARCENE}: Mass-spectrometric cancer versus normal patterns.
+\newblock UCI Machine Learning Repository, 2008.
+
+\end{thebibliography}

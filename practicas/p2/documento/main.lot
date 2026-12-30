@@ -1,0 +1,10 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {table}{\numberline {1}{\ignorespaces Conjuntos de datos (ejercicio 1).}}{1}{table.caption.3}%
+\contentsline {table}{\numberline {2}{\ignorespaces \emph {Accuracy} y F1-macro de CV (ejercicios 3.1 y 3.2).}}{2}{table.caption.4}%
+\contentsline {table}{\numberline {3}{\ignorespaces Wilcoxon por parejas y ajuste de Holm frente al mejor (ejercicios 4 y 5).}}{2}{table.caption.6}%
+\contentsline {table}{\numberline {4}{\ignorespaces Métricas medias de RIPPER y del árbol (ejercicio 2).}}{4}{table.caption.10}%
+\contentsline {table}{\numberline {5}{\ignorespaces \emph {Accuracy}: SVM lineal ($C=1$), árbol y SVM con grid search (ejercicios 3 y 4).}}{6}{table.caption.11}%
+\contentsline {table}{\numberline {6}{\ignorespaces \emph {Accuracy} media de CV de las bases y las agrupaciones (ejercicios 2.1--2.3).}}{7}{table.caption.12}%
+\contentsline {table}{\numberline {7}{\ignorespaces Wilcoxon de cada agrupación frente a su base y frente a la otra base, con ajuste de Holm (ejercicio 2.4).}}{8}{table.caption.13}%
+\contentsline {table}{\numberline {8}{\ignorespaces \emph {Accuracy} de CV de las estrategias multiclase (ejercicios 2 y 3).}}{9}{table.caption.14}%
+\contentsline {table}{\numberline {9}{\ignorespaces \emph {Accuracy} con ECOC exhaustivo frente a los demás métodos (ejercicio 4).}}{10}{table.caption.15}%

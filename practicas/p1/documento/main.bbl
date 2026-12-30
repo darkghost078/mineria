@@ -1,0 +1,47 @@
+\begin{thebibliography}{1}
+
+\bibitem{enunciado11}
+{Departamento de Inform{\'a}tica y An{\'a}lisis Num{\'e}rico}.
+\newblock Pr{\'a}ctica 1: Datos y exploraci{\'o}n de datos. apartado 1.1:
+  Datos.
+\newblock Enunciado de la pr{\'a}ctica, asignatura Miner{\'i}a de Datos,
+  Universidad de C{\'o}rdoba, 2026.
+
+\bibitem{enunciado12}
+{Departamento de Inform{\'a}tica y An{\'a}lisis Num{\'e}rico}.
+\newblock Pr{\'a}ctica 1: Datos y exploraci{\'o}n de datos. apartado 1.2:
+  Exploraci{\'o}n de datos.
+\newblock Enunciado de la pr{\'a}ctica, asignatura Miner{\'i}a de Datos,
+  Universidad de C{\'o}rdoba, 2026.
+
+\bibitem{uci}
+Dheeru Dua and Casey Graff.
+\newblock {UCI} machine learning repository.
+\newblock {\em University of California, Irvine, School of Information and
+  Computer Sciences}, 2017.
+
+\bibitem{hunter2007}
+John~D. Hunter.
+\newblock Matplotlib: A 2d graphics environment.
+\newblock {\em Computing in Science \& Engineering}, 9(3):90--95, 2007.
+
+\bibitem{mckinney2010}
+Wes McKinney.
+\newblock Data structures for statistical computing in {Python}.
+\newblock {\em Proceedings of the 9th {Python} in Science Conference}, pages
+  51--56, 2010.
+
+\bibitem{pedregosa2011}
+Fabian Pedregosa, Ga{\"e}l Varoquaux, Alexandre Gramfort, Vincent Michel,
+  Bertrand Thirion, Olivier Grisel, Mathieu Blondel, Peter Prettenhofer, Ron
+  Weiss, Vincent Dubourg, Jake Vanderplas, Alexandre Passos, David Cournapeau,
+  Matthieu Brucher, Matthieu Perrot, and {\'E}douard Duchesnay.
+\newblock Scikit-learn: Machine learning in {Python}.
+\newblock {\em Journal of Machine Learning Research}, 12:2825--2830, 2011.
+
+\bibitem{waskom2021}
+Michael~L. Waskom.
+\newblock seaborn: statistical data visualization.
+\newblock {\em Journal of Open Source Software}, 6(60):3021, 2021.
+
+\end{thebibliography}
